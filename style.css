@@ -291,6 +291,27 @@ h2 {
   letter-spacing: 0.03em;
 }
 
+/* POSTS */
+.posts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+
+.card.post p { color: var(--sub); flex: 1; }
+
+.post-meta { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+
+.post-link { font-size: 0.78rem; color: var(--muted); transition: color 0.2s; }
+
+.card.post:hover .post-link { color: var(--accent); }
+
+.also { margin-top: 1.5rem; font-size: 0.82rem; color: var(--muted); }
+
+.also a, .text-link { color: var(--accent); text-decoration: none; }
+
+.also a:hover, .text-link:hover { text-decoration: underline; }
+
+.project main ol.steps { padding-left: 1.4rem; margin-bottom: 1rem; }
+
+.project main ol.steps li { font-size: 0.9rem; color: var(--sub); line-height: 1.8; }
+
 /* CONTACT */
 .contact-grid {
   display: grid;
@@ -405,6 +426,8 @@ figure img.on-white { background: #fff; padding: 0.5rem; }
 
 figure img.narrow { max-width: 520px; margin: 0 auto; }
 
+figure img.tall { max-width: 320px; margin: 0 auto; }
+
 figure .img-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; }
 
 figure .img-scroll img { width: 1100px; max-width: none; border: none; border-radius: 0; }
@@ -489,6 +512,7 @@ figcaption { font-size: 0.78rem; color: var(--muted); margin-top: 0.5rem; line-h
   nav ul a { font-size: 0.68rem; letter-spacing: 0.02em; }
   .timeline-item { grid-template-columns: 1fr; gap: 0.3rem; }
   .projects-grid { grid-template-columns: 1fr; }
+  .posts-grid { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; }
   .project main { padding: 6.5rem 1.25rem 4rem; }
   .role-item { grid-template-columns: 1fr; gap: 0.3rem; }

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Agent for Analog Layout — Takaharu Tanaka</title>
+  <meta name="description" content="Multi-agent system that runs the analog design loop inside Cadence Virtuoso, from spec to schematic, layout, DRC/LVS, and extraction, demonstrated on a StrongARM comparator in GPDK045." />
+  <meta name="project:dates" content="2026 – Present" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://taka2415.github.io/portfolio/projects/ai-analog-layout.html" />
+  <meta property="og:title" content="AI Agent for Analog Layout | Takaharu Tanaka" />
+  <meta property="og:description" content="Multi-agent system that runs the analog design loop inside Cadence Virtuoso, from spec to schematic, layout, DRC/LVS, and extraction, demonstrated on a StrongARM comparator in GPDK045." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css?v=20261129b" />
+</head>
+<body class="project">
+<nav>
+  <a href="../index.html">← Back</a>
+  <a href="../index.html">Takaharu Tanaka</a>
+</nav>
+<main>
+  <p class="project-tag">Research · EDA · Analog Layout</p>
+  <h1>AI Agent for<br/>Analog Layout</h1>
+  <div class="meta">
+    <span>UW EMIT Lab</span>
+    <span>Team of 4</span>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat"><span class="value">Spec → GDS</span><span class="label">Schematic, layout, DRC/LVS, PEX</span></div>
+    <div class="stat"><span class="value">Within 4%</span><span class="label">Delay predicted before layout</span></div>
+    <div class="stat"><span class="value">5.4 × 9.1 µm</span><span class="label">Agent-built comparator</span></div>
+  </div>
+
+  <h2>Overview</h2>
+  <p>
+    An AI agent that works inside Cadence Virtuoso and handles the analog design loop end to end: from a
+    designer's spec or hand-drawn schematic to a Virtuoso schematic, layout, DRC/LVS, and parasitic extraction.
+    The goal is to take the repetitive work out of analog layout so designers spend their time on the decisions
+    that matter. It is a research prototype, and the team reports its misses alongside its results.
+  </p>
+
+  <div class="highlight-box">
+    <p>Presented at the <strong>UW Center for Intelligent Silicon</strong> preview student poster session, Nov 2026.</p>
+  </div>
+
+  <figure>
+    <img class="tall" src="../images/ai-analog-layout/comparator-layout.webp" alt="Agent-generated layout of a clocked StrongARM comparator in GPDK045: stacked rows of transistors with symmetric routing and a guard ring" loading="lazy" />
+    <figcaption>StrongARM comparator laid out by the agent in GPDK045, 5.4 × 9.1 µm. Figure from the team's project site.</figcaption>
+  </figure>
+
+  <div class="divider"></div>
+
+  <h2>Architecture</h2>
+  <ul>
+    <li><strong>Lead agent:</strong> plans the run and hands out one step at a time; it never edits the design itself</li>
+    <li><strong>Step agents:</strong> separate Schematic, Planner, Layout, and Extraction agents, each limited to the tools for its own step, so the Layout agent cannot change the schematic</li>
+    <li><strong>Reviewer and ledger:</strong> a reviewer agent reads every step, and a step is marked passed only when the tool's own check is logged</li>
+    <li><strong>Virtuoso bridge:</strong> agents write SKILL and Python, executed through a bridge server inside the live Virtuoso session so the designer can watch the schematic and layout editors update</li>
+    <li><strong>Sign-off tools:</strong> Spectre for simulation, PVS or Calibre for DRC and LVS, and Quantus for extraction at the worst PVT corner</li>
+    <li><strong>Failure handling:</strong> a failed check gets up to three automatic fix attempts, then the decision returns to the designer</li>
+  </ul>
+
+  <h2>Flow</h2>
+  <ol class="steps">
+    <li>Agree on the spec</li>
+    <li>Schematic</li>
+    <li>Wire budget</li>
+    <li>Floorplan</li>
+    <li>Layout, DRC, and LVS</li>
+    <li>Extraction at the worst corner</li>
+    <li>Record the numbers</li>
+  </ol>
+  <p>
+    Layouts are produced by a Python generator using PDK pcells, with placement following analog layout practice
+    for matching and symmetry.
+  </p>
+
+  <div class="divider"></div>
+
+  <h2>Demonstration: StrongARM Comparator</h2>
+  <div class="table-wrap">
+  <table class="specs-table">
+    <thead>
+      <tr><th>Target</th><th>Spec</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Process / supply / clock</td><td>GPDK045 / 1.0 V / 500 MHz</td></tr>
+      <tr><td>Decision time</td><td>≤ 200 ps (≤ 600 ps at slow, hot, low supply)</td></tr>
+      <tr><td>Input-referred noise</td><td>≤ 1.5 mV</td></tr>
+      <tr><td>Offset (Monte Carlo)</td><td>≤ 6 mV</td></tr>
+      <tr><td>Energy per decision</td><td>≤ 20 fJ</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ul>
+    <li>Comparator delay was predicted before layout to within 4% of the value measured on the extracted layout, across three designs</li>
+    <li>Extracted results must land within 25% of schematic at the typical corner and stay in spec at the worst PVT corner</li>
+  </ul>
+
+  <h2>My Role</h2>
+  <ul>
+    <li>Designing the agent structure and optimizing the generated layouts</li>
+  </ul>
+
+  <p><a class="text-link" href="https://ai-designer-uw.vercel.app/" target="_blank" rel="noopener">Project site, with recorded runs ↗</a></p>
+
+  <div class="divider"></div>
+
+  <h2>Tools & Skills</h2>
+  <div class="tag-row">
+    <span class="tag">Cadence Virtuoso</span>
+    <span class="tag">SKILL</span>
+    <span class="tag">Python</span>
+    <span class="tag">Spectre</span>
+    <span class="tag">DRC / LVS</span>
+    <span class="tag">Quantus PEX</span>
+    <span class="tag">GPDK045</span>
+    <span class="tag">LLM Agents</span>
+    <span class="tag">Analog Layout</span>
+  </div>
+</main>
+<footer>&copy; 2026 Takaharu Tanaka</footer>
+</body>
+</html>
