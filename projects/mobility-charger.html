@@ -4,12 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mobility Charger — Takaharu Tanaka</title>
-  <meta name="description" content="Engineers Without Borders project designing accessible mobility device charging stations for the UW Seattle campus." />
+  <meta name="description" content="Engineers Without Borders project that built a custom charger PCB, then deployed a UL-listed charger in a locked enclosure in UW's Haggett Hall." />
   <meta name="project:dates" content="Nov 2023 – Present" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://taka2415.github.io/portfolio/projects/mobility-charger.html" />
+  <link rel="canonical" href="https://taka2415.github.io/portfolio/projects/mobility-charger.html" />
   <meta property="og:title" content="Accessible Mobility Device Charger | Takaharu Tanaka" />
-  <meta property="og:description" content="Engineers Without Borders project designing accessible mobility device charging stations for the UW Seattle campus." />
+  <meta property="og:description" content="Engineers Without Borders project that built a custom charger PCB, then deployed a UL-listed charger in a locked enclosure in UW's Haggett Hall." />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,17 +30,47 @@
     <span>10+ team members</span>
   </div>
 
+  <div class="stat-row">
+    <div class="stat"><span class="value">Deployed</span><span class="label">Haggett Hall bike room</span></div>
+    <div class="stat"><span class="value">2nd spin</span><span class="label">Custom PCB functional</span></div>
+    <div class="stat"><span class="value">UL 1012</span><span class="label">Listed charger installed</span></div>
+  </div>
+
   <h2>Overview</h2>
   <p>
-    A multi-year Engineers Without Borders project to design and deploy accessible wheelchair and
-    mobility device charging stations across the UW Seattle campus. The goal is to remove a practical
-    barrier for students and visitors who rely on powered mobility devices.
+    A three-year Engineers Without Borders project to put an accessible charging station for wheelchairs and
+    other powered mobility devices on the UW Seattle campus. The goal is to remove a practical barrier for
+    students and visitors who rely on powered mobility devices.
   </p>
+
+  <div class="highlight-box">
+    <p>Installed in Nov 2026 in the <strong>Haggett Hall</strong> bike room, coordinated with UW Housing &amp; Food Services, the general contractor, and the architect.</p>
+  </div>
+
+  <figure>
+    <img class="tall" src="../images/mobility-charger/install.jpg" alt="Takaharu in a hard hat and safety vest holding the locked charger enclosure against the wall at its mounting location during the site walk" loading="lazy" />
+    <figcaption>Site walk to fix the mounting location of the locked charger enclosure.</figcaption>
+  </figure>
+
+  <div class="divider"></div>
+
+  <h2>From Custom PCB to a Certified Charger</h2>
+  <ul>
+    <li><strong>Custom design:</strong> the team designed its own multi-channel charger board; the second PCB revision was fully functional</li>
+    <li><strong>The constraint:</strong> electrical equipment permanently installed in a public building at a state university must be UL listed, and the insurer required documentation of that compliance. Certifying a student-built design needed funding, test time, and a mentor experienced in the certification process, none of which fit the installation timeline</li>
+    <li><strong>The decision:</strong> specify an off-the-shelf UL 1012-listed charger (24 V, 5 A, up to 180 W from a standard outlet) and design a locked, 3D-printed, wall-mounted enclosure around it, with no battery stored on site</li>
+    <li><strong>Deployment:</strong> prepared cut sheets and requirements for UW Housing &amp; Food Services, then completed a site walk with the contractor to fix the location and the battery-safety plan</li>
+  </ul>
   <p>
-    The project involved identifying unmet campus needs, designing a cost-effective charging solution
-    that surpasses existing options, and navigating state university regulations for installing electrical
-    equipment in public spaces.
+    The lesson: in a real deployment, certification and safety requirements define the design space before
+    any circuit does. A compliant design that gets installed serves users; a better one that never leaves the
+    lab does not.
   </p>
+
+  <figure>
+    <img class="narrow" src="../images/mobility-charger/pcb-layout.png" alt="PCB layout of the team's custom charger board: three repeated converter channels, each with a controller IC, inductor, power MOSFETs, Schottky diodes, and current-sense resistors" loading="lazy" />
+    <figcaption>Layout of the team's custom charger board. The second revision worked, but certification, not the circuit, decided what was installed.</figcaption>
+  </figure>
 
   <div class="divider"></div>
 
@@ -49,14 +80,14 @@
       <div class="role-date">Mar 2025 — Nov 2026</div>
       <div class="role-content">
         <h3>Project Lead</h3>
-        <p>Managed overall project direction and a team of 10+ members, driving implementation of charging stations around campus. Presented the project poster at the EWB Gala.</p>
+        <p>Managed project direction and a team of 10+ members through the switch to a UL-listed charger and the Haggett Hall installation. Presented the project poster at the EWB Gala.</p>
       </div>
     </div>
     <div class="role-item">
       <div class="role-date">Sep 2024 — Apr 2025</div>
       <div class="role-content">
         <h3>Electrical Team Lead</h3>
-        <p>Led an electrical engineering team of 6 on the charger hardware design and prototyping.</p>
+        <p>Led an electrical engineering team of 6 on the custom charger PCB design and prototyping.</p>
       </div>
     </div>
     <div class="role-item">
@@ -78,6 +109,8 @@
     <span class="tag">EWB</span>
     <span class="tag">Accessibility</span>
     <span class="tag">Regulatory Documentation</span>
+    <span class="tag">UL Compliance</span>
+    <span class="tag">PCB Design</span>
   </div>
 </main>
 <footer>&copy; 2026 Takaharu Tanaka</footer>
