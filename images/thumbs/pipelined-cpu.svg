@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#5b6070"/></marker><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#6a45b0"/></marker></defs>
+<rect width="960" height="540" fill="#f4f2f9"/>
+<g fill="#fff" stroke="#4b2e83" stroke-width="3"><rect x="50" y="190" width="124" height="160" rx="10"/><rect x="234" y="190" width="124" height="160" rx="10"/><rect x="418" y="190" width="124" height="160" rx="10"/><rect x="602" y="190" width="124" height="160" rx="10"/><rect x="786" y="190" width="124" height="160" rx="10"/></g>
+<g stroke="#5b6070" stroke-width="3" marker-end="url(#a)"><path d="M174 270H232"/><path d="M358 270H416"/><path d="M542 270H600"/><path d="M726 270H784"/></g>
+<g fill="#4b2e83"><rect x="195" y="170" width="14" height="200" rx="3"/><rect x="379" y="170" width="14" height="200" rx="3"/><rect x="563" y="170" width="14" height="200" rx="3"/><rect x="747" y="170" width="14" height="200" rx="3"/></g>
+<g font-size="40" font-weight="600" fill="#1f2125"><text x="112" y="268">IF</text><text x="296" y="268">ID</text><text x="480" y="268">EX</text><text x="664" y="268">MEM</text><text x="848" y="268">WB</text></g>
+<g font-size="20" fill="#5b6070"><text x="112" y="304">fetch</text><text x="296" y="304">decode</text><text x="480" y="304">ALU</text><text x="664" y="304">memory</text><text x="848" y="304">write</text></g>
+<g fill="none" stroke="#6a45b0" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#f)"><path d="M526 350V420H296V354"/><path d="M690 350V462H270V354"/></g>
+<text x="480" y="505" font-size="25" font-weight="600" fill="#6a45b0">Data forwarding</text>
+<text x="480" y="98" font-size="30" font-weight="600" fill="#1f2125">64-bit ARM, 11 instructions</text>
+</svg>

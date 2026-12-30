@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#5b6070"/></marker></defs>
+<rect width="960" height="540" fill="#f4f2f9"/>
+<g fill="none" stroke="#a99bc9" stroke-width="3"><path d="M170 150 270 205 255 320 145 345 85 240ZM170 150 255 320M170 150 145 345M270 205 145 345M270 205 85 240M85 240 255 320"/></g>
+<g stroke="#fff" stroke-width="4"><circle cx="170" cy="150" r="21" fill="#4b2e83"/><circle cx="270" cy="205" r="21" fill="#e08a2c"/><circle cx="255" cy="320" r="21" fill="#4b2e83"/><circle cx="145" cy="345" r="21" fill="#e08a2c"/><circle cx="85" cy="240" r="21" fill="#e08a2c"/></g>
+<text x="176" y="428" font-size="28" font-weight="600" fill="#1f2125">MAXCUT / QUBO</text><text x="176" y="464" font-size="23" fill="#5b6070">100 to 4500 nodes</text>
+<g stroke="#5b6070" stroke-width="3" marker-end="url(#a)"><path d="M322 250H380"/><path d="M604 250H662"/></g>
+<g stroke="#4b2e83" stroke-width="4"><path d="M420 145v-22M456 145v-22M492 145v-22M528 145v-22M564 145v-22M420 355v22M456 355v22M492 355v22M528 355v22M564 355v22"/><rect x="390" y="145" width="204" height="210" rx="12" fill="#fff"/></g>
+<text x="492" y="242" font-size="30" font-weight="600" fill="#1f2125">bSB solver</text><text x="492" y="280" font-size="23" fill="#5b6070">PyTorch, CUDA</text>
+<text x="492" y="428" font-size="28" font-weight="600" fill="#1f2125">Edge GPU</text><text x="492" y="464" font-size="23" fill="#5b6070">Jetson Orin Nano</text>
+<g fill="#fff" stroke="#4b2e83" stroke-width="3"><rect x="674" y="118" width="220" height="56" rx="8"/><rect x="674" y="186" width="220" height="56" rx="8"/><rect x="674" y="254" width="220" height="56" rx="8"/><rect x="674" y="322" width="220" height="56" rx="8"/></g>
+<g font-size="27" font-weight="600" fill="#4b2e83"><text x="784" y="156">INT8</text><text x="784" y="224">FP16</text><text x="784" y="292">FP32</text><text x="784" y="360">FP64</text></g>
+<text x="784" y="428" font-size="28" font-weight="600" fill="#1f2125">Precision sweep</text><text x="784" y="464" font-size="23" fill="#5b6070">latency and quality</text>
+</svg>
