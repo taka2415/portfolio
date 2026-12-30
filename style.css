@@ -198,9 +198,15 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 /* PROJECT CARDS */
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
 
-.card { position: relative; padding: 1.1rem; border: 1px solid var(--border); border-radius: 10px; transition: border-color 0.2s; }
+.card { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; transition: border-color 0.2s; }
 
 .card:has(.card-link):hover { border-color: var(--accent); }
+
+.card-wide { grid-column: 1 / -1; }
+
+.card-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--border); }
+
+.card-body { padding: 1.1rem; }
 
 .card-head { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 0.4rem; }
 
