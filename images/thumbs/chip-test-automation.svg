@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#5b6070"/></marker></defs>
+<rect width="960" height="540" fill="#f4f2f9"/>
+<rect x="66" y="125" width="220" height="220" rx="8" fill="#fff" stroke="#4b2e83" stroke-width="4"/>
+<g fill="#4b2e83"><rect x="84" y="143" width="24" height="24" rx="3"/><rect x="84" y="303" width="24" height="24" rx="3"/><rect x="122" y="143" width="24" height="24" rx="3"/><rect x="122" y="303" width="24" height="24" rx="3"/><rect x="160" y="143" width="24" height="24" rx="3"/><rect x="160" y="303" width="24" height="24" rx="3"/><rect x="198" y="143" width="24" height="24" rx="3"/><rect x="198" y="303" width="24" height="24" rx="3"/><rect x="236" y="143" width="24" height="24" rx="3"/><rect x="236" y="303" width="24" height="24" rx="3"/></g>
+<g fill="none" stroke="#a99bc9" stroke-width="4"><path d="M118 235H234"/><circle cx="176" cy="212" r="21"/></g>
+<g fill="#e08a2c"><path d="M122 235 92 217V253z"/><path d="M230 235 260 217V253z"/></g>
+<g stroke="#5b6070" stroke-width="3" marker-end="url(#a)"><path d="M312 235H366"/><path d="M620 235H674"/></g>
+<g stroke="#e08a2c" stroke-width="12" stroke-linecap="round"><path d="M436 118 456 231"/><path d="M510 118 530 231"/></g>
+<rect x="412" y="240" width="162" height="26" rx="4" fill="#4b2e83"/><rect x="388" y="270" width="210" height="44" rx="6" fill="#fff" stroke="#4b2e83" stroke-width="4"/>
+<g stroke="#5b6070" stroke-width="3"><path d="M493 340H402" marker-end="url(#a)"/><path d="M493 340H584" marker-end="url(#a)"/></g>
+<path d="M800 235L802 236L803 238L802 240L800 243L796 244L792 243L788 240L785 235L784 228L787 222L792 216L800 212L809 212L819 216L826 224L830 235L830 247L824 259L814 268L800 273L785 272L770 265L760 252L754 235L756 217L765 200L780 188L800 182L821 184L840 195L854 212L861 235L858 259L846 281L825 296L800 303L773 300L749 286L732 263L724 235L728 205L744 179L769 160L800 151" fill="none" stroke="#a99bc9" stroke-width="4"/><circle cx="800" cy="235" r="11" fill="#e08a2c"/>
+<text x="176" y="428" font-size="28" font-weight="600" fill="#1f2125">Chip layout (GDS)</text><text x="176" y="464" font-size="23" fill="#5b6070">find couplers and pads</text>
+<text x="493" y="428" font-size="28" font-weight="600" fill="#1f2125">Motorized stage</text><text x="493" y="464" font-size="23" fill="#5b6070">chip moves, fibers fixed</text>
+<text x="800" y="428" font-size="28" font-weight="600" fill="#1f2125">Coupling search</text><text x="800" y="464" font-size="23" fill="#5b6070">then run experiments</text>
+</svg>

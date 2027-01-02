@@ -74,7 +74,7 @@
           </summary>
           <ul>
             <li>Building a multi-agent AI system that runs the analog design loop inside Cadence Virtuoso (schematic, simulation, layout, DRC/LVS, extraction); designing the agent structure and optimizing layouts. Presented at the UW Center for Intelligent Silicon preview poster session (Nov 2026)</li>
-            <li>Building GDS-driven test automation that locates pads and optical couplers and drives a motorized probe stage</li>
+            <li>Building test automation for the lab&rsquo;s silicon photonic chips: locates pads and optical couplers in the GDS, drives a motorized probe stage, optimizes coupling, and runs the lab&rsquo;s measurement scripts from a desktop GUI or an AI agent</li>
             <li>Built a PyTorch benchmarking framework for the ballistic simulated bifurcation solver on an NVIDIA Jetson Orin Nano, covering MAXCUT and QUBO instances from 100 to 4500 nodes across INT8, FP16, FP32, and FP64</li>
             <li>Designed a reproducible measurement methodology (locked GPU clocks, warm-up runs, thermal-throttle guarding, multi-seed statistics) and profiled kernel-level metrics to explain where each precision saturates</li>
             <li>Compared GPU and CPU execution of the same solver, tracking throughput and memory utilization</li>
@@ -83,6 +83,7 @@
           </ul>
           <p class="row-links">
           <a class="text-link" href="projects/ai-analog-layout.html">AI analog layout</a>
+          <a class="text-link" href="projects/chip-test-automation.html">Chip test automation</a>
           <a class="text-link" href="projects/bifurcation-machine.html">Simulated bifurcation</a>
           </p>
         </details>
@@ -214,7 +215,7 @@
           </p>
         </details>
       </div>
-      <p class="also">Also: IEEE-HKN member</p>
+      <p class="also">Also: IEEE-HKN member since Mar 2026</p>
     </section>
 
     <section id="education" class="panel">
@@ -232,7 +233,7 @@
             <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
           </summary>
           <ul>
-            <li>Accepted the offer to continue at UW for the master&rsquo;s through the Combined BS-MS program</li>
+            <li>Accepted the offer to continue at UW for the master&rsquo;s through the Combined BS-MS program, starting Autumn 2027</li>
           </ul>
         </details>
         <details class="row">
@@ -267,9 +268,21 @@
               <h3><a class="card-link" href="projects/ai-analog-layout.html">AI Agent for Analog Layout</a></h3>
               <span class="card-icons"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></svg><a href="https://ai-designer-uw.vercel.app/" target="_blank" rel="noopener" aria-label="AI Agent for Analog Layout: team project site"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></a></span>
             </div>
-            <p class="card-dates">2026 – Present</p>
+            <p class="card-dates">Sep 2026 – Present</p>
             <p>Multi-agent system that runs the analog design loop inside Cadence Virtuoso, from spec to schematic, layout, DRC/LVS, and extraction, demonstrated on a StrongARM comparator in GPDK045.</p>
             <ul class="tags"><li>Cadence Virtuoso</li><li>SKILL</li><li>LLM Agents</li><li>Analog Layout</li></ul>
+          </div>
+        </article>
+        <article class="card">
+          <img class="card-img" src="images/thumbs/chip-test-automation.svg" alt="Diagram of the test flow: chip layout file, chip on a moving stage under two fibers, coupling search, experiment scripts" width="960" height="540" loading="lazy" />
+          <div class="card-body">
+            <div class="card-head">
+              <h3><a class="card-link" href="projects/chip-test-automation.html">Photonic Chip Test Automation</a></h3>
+              <span class="card-icons"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></svg></span>
+            </div>
+            <p class="card-dates">Sep 2026 – Present</p>
+            <p>Test automation for the lab&rsquo;s silicon photonic chips: finds pads and optical couplers in the chip layout, moves the chip to a target on a motorized stage, optimizes coupling, and runs the lab&rsquo;s measurement scripts.</p>
+            <ul class="tags"><li>Silicon Photonics</li><li>Python</li><li>KLayout</li><li>GDS</li><li>Lab Automation</li></ul>
           </div>
         </article>
         <article class="card">
@@ -280,7 +293,7 @@
               <span class="card-icons"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></svg></span>
             </div>
             <p class="card-dates">May 2026 – Jun 2026</p>
-            <p>Designed a 5-transistor OTA in Cadence Virtuoso on the GPDK045 45 nm process at 1.5 mA bias, meeting every target spec with 1.134 GHz unity-gain bandwidth.</p>
+            <p>Designed a 5-transistor OTA in Cadence Virtuoso on the GPDK045 45 nm process at 1.5 mA bias, meeting all 5 target specs with 1.134 GHz unity-gain bandwidth.</p>
             <ul class="tags"><li>Cadence Virtuoso</li><li>GPDK045</li><li>Analog</li><li>CMOS</li></ul>
           </div>
         </article>
@@ -303,7 +316,7 @@
               <h3><a class="card-link" href="projects/audio-visualizer.html">FPGA Audio Visualizer</a></h3>
               <span class="card-icons"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></svg></span>
             </div>
-            <p class="card-dates">Dec 2025</p>
+            <p class="card-dates">Nov 2025 – Dec 2025</p>
             <p>Built a real-time audio amplitude visualizer in SystemVerilog on a DE1-SoC FPGA, streaming codec audio through selectable FIR filters and a 640-sample FIFO to a VGA display.</p>
             <ul class="tags"><li>SystemVerilog</li><li>FPGA</li><li>Quartus Prime</li><li>ModelSim</li></ul>
           </div>
@@ -316,7 +329,7 @@
               <span class="card-icons"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></svg></span>
             </div>
             <p class="card-dates">Sep 2025 – Nov 2025</p>
-            <p>Designed a 64-bit, 5-stage pipelined ARM CPU (IF, ID, EX, MEM, WB) in SystemVerilog with data forwarding, delay-slot branching, and an 11-instruction set, verified at gate level in ModelSim.</p>
+            <p>Designed a 64-bit, 5-stage pipelined ARM CPU (IF, ID, EX, MEM, WB) in SystemVerilog with data forwarding, delay-slot branching, and an 11-instruction set, simulated at gate level in ModelSim.</p>
             <ul class="tags"><li>SystemVerilog</li><li>ModelSim</li><li>ARM</li><li>Computer Architecture</li></ul>
           </div>
         </article>
@@ -356,14 +369,16 @@
             <ul class="tags"><li>Circuit Design</li><li>Power Electronics</li><li>EWB</li></ul>
           </div>
         </article>
-        <article class="card card-wide">
+        <article class="card">
+          <img class="card-img" src="images/thumbs/audio-mixer.svg" alt="Signal path of the mixer: microphone, preamp, three-channel summing amp, buffer, three-band equalizer, output amp, speaker" width="960" height="540" loading="lazy" />
           <div class="card-body">
             <div class="card-head">
-              <h3>Audio Mixer</h3>
+              <h3><a class="card-link" href="projects/audio-mixer.html">Three-Channel Audio Mixer</a></h3>
+              <span class="card-icons"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></svg></span>
             </div>
             <p class="card-dates">Jan 2025 – Mar 2025</p>
-            <p>Designed and built an audio mixer from passive components using frequency-domain analysis, with LTSpice simulation to validate the frequency response and tune component values.</p>
-            <ul class="tags"><li>Analog</li><li>Filters</li><li>LTSpice</li><li>Oscilloscope</li></ul>
+            <p>Designed and built a three-channel mixer from LM348N op-amp stages with a three-band equalizer, simulated in LTSpice and measured block by block on the bench.</p>
+            <ul class="tags"><li>Analog</li><li>Op-Amps</li><li>Filters</li><li>LTSpice</li><li>Oscilloscope</li></ul>
           </div>
         </article>
       </div>
