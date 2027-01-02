@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#5b6070"/></marker></defs>
+<rect width="960" height="540" fill="#f4f2f9"/>
+<g stroke="#5b6070" stroke-width="3" fill="none"><path d="M126 130H186" marker-end="url(#a)"/><path d="M126 235H352" marker-end="url(#a)"/><path d="M126 340H312V262H352" marker-end="url(#a)"/><path d="M272 130H312V208H352" marker-end="url(#a)"/><path d="M438 235H492" marker-end="url(#a)"/><path d="M680 235H722" marker-end="url(#a)"/><path d="M808 235H848" marker-end="url(#a)"/></g>
+<g fill="#fff" stroke="#4b2e83" stroke-width="4" stroke-linejoin="round"><path d="M188 82V178L272 130z"/><path d="M354 187V283L438 235z"/><path d="M724 187V283L808 235z"/><rect x="494" y="150" width="186" height="170" rx="10"/><path d="M850 217H872L904 189V281L872 253H850z"/></g>
+<g fill="#e08a2c"><circle cx="112" cy="130" r="17"/><circle cx="112" cy="235" r="17"/><circle cx="112" cy="340" r="17"/></g>
+<g stroke="#a99bc9" stroke-width="6" stroke-linecap="round"><path d="M535 178V292"/><path d="M587 178V292"/><path d="M639 178V292"/></g>
+<g fill="#4b2e83"><rect x="519" y="204" width="32" height="18" rx="5"/><rect x="571" y="242" width="32" height="18" rx="5"/><rect x="623" y="220" width="32" height="18" rx="5"/></g>
+<g font-size="34" font-weight="600" fill="#4b2e83"><text x="379" y="246">Σ</text><text x="749" y="246">Σ</text></g>
+<text x="140" y="428" font-size="28" font-weight="600" fill="#1f2125">3 channels</text><text x="140" y="464" font-size="23" fill="#5b6070">mic preamp</text>
+<text x="587" y="428" font-size="28" font-weight="600" fill="#1f2125">3-band EQ</text><text x="587" y="464" font-size="23" fill="#5b6070">low, mid, high</text>
+<text x="812" y="428" font-size="28" font-weight="600" fill="#1f2125">Output</text><text x="812" y="464" font-size="23" fill="#5b6070">to speaker</text>
+<text x="372" y="428" font-size="28" font-weight="600" fill="#1f2125">Summing</text><text x="372" y="464" font-size="23" fill="#5b6070">3 into 1</text>
+</svg>

@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>5-Stage Pipelined CPU | Takaharu Tanaka</title>
-  <meta name="description" content="5-stage pipelined ARM CPU in SystemVerilog with data forwarding and accelerated branch handling, verified at gate level in ModelSim." />
+  <meta name="description" content="5-stage pipelined ARM CPU in SystemVerilog with data forwarding and accelerated branch handling, simulated at gate level in ModelSim." />
   <meta name="project:dates" content="Sep 2025 – Nov 2025" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://taka2415.github.io/portfolio/projects/pipelined-cpu.html" />
   <link rel="canonical" href="https://taka2415.github.io/portfolio/projects/pipelined-cpu.html" />
   <meta property="og:title" content="5-Stage Pipelined CPU | Takaharu Tanaka" />
-  <meta property="og:description" content="5-stage pipelined ARM CPU in SystemVerilog with data forwarding and accelerated branch handling, verified at gate level in ModelSim." />
+  <meta property="og:description" content="5-stage pipelined ARM CPU in SystemVerilog with data forwarding and accelerated branch handling, simulated at gate level in ModelSim." />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,7 +41,7 @@
   <p>
     Designed and implemented a 64-bit, 5-stage pipelined ARM CPU in SystemVerilog, with instruction fetch,
     decode, execute, memory, and write-back stages separated by pipeline registers. It builds on a register file, ALU, and
-    single-cycle CPU designed earlier in the same series, then converted to a pipeline with full data forwarding and one
+    single-cycle CPU designed earlier in the same series, then converted to a pipeline with data forwarding and one
     delay slot after each load and branch.
   </p>
   <p>
@@ -56,7 +56,7 @@
     <li><strong>Data forwarding:</strong> both the ALU result and the data memory output act as forwarding sources, and forwarded values feed every consumer of register data: the ALU, the branch logic, and the memory write path. Dependent instructions run back to back without waiting for write-back</li>
     <li><strong>Accelerated branch handling:</strong> branches are resolved early enough that a single delay slot covers them, so no instructions are flushed; the branch logic receives forwarded operands so a compare can depend on the instruction just ahead of it</li>
     <li><strong>Load handling:</strong> one delay slot after each load, consistent with the branch behavior</li>
-    <li><strong>Forwarding corner cases:</strong> register 31 always reads as zero, so writes to it must never be forwarded; instructions that do not write a register must not trigger forwarding; and the destination register sits in different instruction fields depending on the format</li>
+    <li><strong>Forwarding corner cases:</strong> register 31 always reads as zero, so writes to it are never forwarded; and the destination register sits in different instruction fields depending on the format</li>
   </ul>
 
   <h2>Instruction Set</h2>
@@ -81,8 +81,8 @@
 
   <h2>Verification</h2>
   <ul>
-    <li>Verified functional correctness at gate level through cycle-accurate simulation in ModelSim</li>
-    <li>Ran instruction-sequence test programs and checked the final register state</li>
+    <li>Simulated at gate level, cycle by cycle, in ModelSim</li>
+    <li>Ran course-provided test programs, including sort and CRC-16, and read the final register state from the waveforms</li>
   </ul>
 
   <div class="divider"></div>
