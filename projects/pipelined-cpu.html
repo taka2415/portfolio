@@ -29,6 +29,7 @@
   <h1>5-Stage Pipelined CPU</h1>
   <div class="meta">
     <span>University of Washington</span>
+    <span>Solo</span>
   </div>
 
   <div class="stat-row">
@@ -53,7 +54,7 @@
 
   <h2>Design</h2>
   <ul>
-    <li><strong>Data forwarding:</strong> both the ALU result and the data memory output act as forwarding sources, and forwarded values feed every consumer of register data: the ALU, the branch logic, and the memory write path. Dependent instructions run back to back without waiting for write-back</li>
+    <li><strong>Data forwarding:</strong> both the ALU result and the data memory output act as forwarding sources, and forwarded values feed every consumer of register data: the ALU, the branch logic, and the memory write path. Most dependent instructions do not have to wait for write-back</li>
     <li><strong>Accelerated branch handling:</strong> branches are resolved early enough that a single delay slot covers them, so no instructions are flushed; the branch logic receives forwarded operands so a compare can depend on the instruction just ahead of it</li>
     <li><strong>Load handling:</strong> one delay slot after each load, consistent with the branch behavior</li>
     <li><strong>Forwarding corner cases:</strong> register 31 always reads as zero, so writes to it are never forwarded; and the destination register sits in different instruction fields depending on the format</li>

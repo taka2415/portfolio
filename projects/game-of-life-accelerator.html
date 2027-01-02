@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game of Life Accelerator | Takaharu Tanaka</title>
+  <meta name="description" content="Conway&rsquo;s Game of Life accelerator in SkyWater 130 nm, from SystemVerilog RTL through place and route: 1,024 cells updated per clock cycle at 139.9 MHz." />
+  <meta name="project:dates" content="Fall 2026" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://taka2415.github.io/portfolio/projects/game-of-life-accelerator.html" />
+  <link rel="canonical" href="https://taka2415.github.io/portfolio/projects/game-of-life-accelerator.html" />
+  <meta property="og:title" content="Game of Life Accelerator | Takaharu Tanaka" />
+  <meta property="og:description" content="Conway&rsquo;s Game of Life accelerator in SkyWater 130 nm, from SystemVerilog RTL through place and route: 1,024 cells updated per clock cycle at 139.9 MHz." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css?v=20261230d" />
+  <script src="../theme.js?v=20261230d"></script>
+</head>
+<body class="project">
+<nav class="topbar">
+  <a href="../index.html#projects">← All projects</a>
+  <a class="topbar-name" href="../index.html">Takaharu Tanaka</a>
+  <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme"><svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg></button>
+</nav>
+<main>
+  <p class="project-tag">Digital IC Design · RTL to Layout</p>
+  <h1>Game of Life<br/>Accelerator</h1>
+  <div class="meta">
+    <span>University of Washington, EE 477 final project</span>
+    <span>Team of 2</span>
+    <span>SkyWater 130 nm</span>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat"><span class="value">1,024 cells</span><span class="label">Updated every clock cycle</span></div>
+    <div class="stat"><span class="value">139.9 MHz</span><span class="label">Core clock after place and route</span></div>
+    <div class="stat"><span class="value">67.2 mW</span><span class="label">Total power after place and route</span></div>
+  </div>
+
+  <h2>Overview</h2>
+  <p>
+    A hardware accelerator for Conway&rsquo;s Game of Life, taken from SystemVerilog RTL through automated place and
+    route in SkyWater 130 nm CMOS. Each cell&rsquo;s next state depends on its eight neighbors. Plain software
+    walks the board cell by cell; this design gives every cell its own hardware and updates the full 32 × 32 board at once.
+  </p>
+
+  <div class="highlight-box">
+    <p>The chip is a <strong>completed layout, not a fabricated part</strong>. All results are from the tools after place and route.</p>
+  </div>
+
+  <figure>
+    <img src="../images/thumbs/game-of-life-accelerator.svg" alt="Two 32 by 32 boards of cells, the current one and the next one, with an arrow between them marked 7.15 nanoseconds" loading="lazy" />
+    <figcaption>One board update, drawn from the game&rsquo;s rules. It is an illustration, not output from the chip.</figcaption>
+  </figure>
+
+  <div class="divider"></div>
+
+  <h2>Results After Place and Route</h2>
+  <p>32 × 32 board.</p>
+  <div class="table-wrap">
+  <table class="specs-table">
+    <thead>
+      <tr><th>Metric</th><th>Result</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Core clock</td><td>139.9 MHz (7.15 ns)</td></tr>
+      <tr><td>I/O clock</td><td>71.4 MHz</td></tr>
+      <tr><td>Worst setup slack</td><td>0.055 ns</td></tr>
+      <tr><td>Worst hold slack</td><td>0.026 ns</td></tr>
+      <tr><td>Cell area</td><td>479,740 µm² in an 800 × 800 µm core</td></tr>
+      <tr><td>Utilization</td><td>77.5%</td></tr>
+      <tr><td>Total power</td><td>67.19 mW</td></tr>
+      <tr><td>Simulation after place and route</td><td>Pass</td></tr>
+      <tr><td>DRC</td><td>0 errors</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Speed</h2>
+  <ul>
+    <li><strong>Compute only:</strong> one board update per cycle, or 139.9 million updates per second</li>
+    <li><strong>With I/O:</strong> 14.8 million updates per second for a 100-frame game, about 3,730 times faster than the course&rsquo;s Python script</li>
+    <li><strong>Bottleneck:</strong> moving the board on and off the chip takes about nine tenths of a 100-frame run, so short games are limited by I/O, not by the cell array</li>
+  </ul>
+
+  <h2>What We Did</h2>
+  <ul>
+    <li><strong>Design:</strong> wrote the compute cell and the control logic, and integrated them with the blocks the course provided</li>
+    <li><strong>Verification:</strong> built the testbench and simulated the design again after place and route</li>
+    <li><strong>Physical design:</strong> ran automated place and route, with static and dynamic timing analysis</li>
+  </ul>
+
+  <h2>Timing Closure</h2>
+  <ul>
+    <li><strong>Setup:</strong> tightened the core clock from 7.25 to 7.15 ns. Runs at 7.0 and 6.5 ns failed, so 7.15 ns is the fastest clock we closed</li>
+    <li><strong>Hold:</strong> moved worst hold slack from −0.029 to 0.026 ns, for 1.2% more area and 0.6 mW more power</li>
+    <li><strong>Scaling:</strong> build time grew from 5.9 minutes at 8 × 8 to 29.7 minutes at 48 × 48, about 5 times longer for 36 times more cells</li>
+  </ul>
+
+  <h2>Limitations and Next Step</h2>
+  <ul>
+    <li>Setup slack is thin at 0.055 ns, and the speedup baseline is a plain Python script, not optimized software</li>
+    <li>The next step is to floorplan the cell array, which should shorten the critical path</li>
+  </ul>
+
+  <div class="divider"></div>
+
+  <h2>Tools & Skills</h2>
+  <div class="tag-row">
+    <span class="tag">SystemVerilog</span>
+    <span class="tag">RTL Design</span>
+    <span class="tag">Verification</span>
+    <span class="tag">Place and Route</span>
+    <span class="tag">Static Timing Analysis</span>
+    <span class="tag">Timing Closure</span>
+    <span class="tag">SkyWater 130 nm</span>
+  </div>
+</main>
+<footer>&copy; 2026 Takaharu Tanaka</footer>
+</body>
+</html>
