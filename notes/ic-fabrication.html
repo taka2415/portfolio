@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EE/MSE 486 — Fabrication Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{
+  --paper:#f6f4ee;        /* wafer paper */
+  --paper2:#fffefb;
+  --ink:#15171c;          /* ink */
+  --ink2:#363b44;         /* darker secondary for readability */
+  --faint:#d9d4c8;
+  --rule:#e4dfd3;
+  --nblue:#1b6680;        /* n-type / interface blue */
+  --nblue-d:#123f4b;
+  --pamber:#b85a24;       /* p-type / dopant amber */
+  --pamber-d:#7d3a14;
+  --silver:#5f6773;       /* darker so nav numbers / labels read clearly */
+  --code-bg:#1d2026;
+  --maxw:1280px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--nblue-d);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ---------- layout shell ---------- */
+.shell{display:grid;grid-template-columns:300px minmax(0,1fr);max-width:var(--maxw);margin:0 auto}
+@media(max-width:980px){.shell{grid-template-columns:1fr}}
+
+/* ---------- process rail (sidebar) ---------- */
+.rail{
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  padding:30px 22px 60px;border-right:1px solid var(--rule);
+  background:linear-gradient(180deg,var(--paper) 0%, var(--paper) 100%);
+}
+.rail::-webkit-scrollbar{width:7px}
+.rail::-webkit-scrollbar-thumb{background:var(--faint);border-radius:4px}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.02rem;letter-spacing:-.01em;line-height:1.2}
+.brand small{display:block;font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--silver);margin-top:6px}
+.wafer-strip{height:8px;border-radius:5px;margin:18px 0 22px;
+  background:linear-gradient(90deg,#1f6f8b,#3a9ab5,#c9b27a,#c0622a,#8f4318);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.search{width:100%;padding:9px 12px;border:1px solid var(--rule);border-radius:9px;background:var(--paper2);
+  font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--ink);margin-bottom:18px}
+.search:focus{outline:2px solid var(--nblue);outline-offset:1px}
+.nav{list-style:none;margin:0;padding:0}
+.nav li{margin:1px 0}
+.nav a{display:flex;gap:11px;align-items:baseline;padding:6px 9px;border-radius:8px;color:var(--ink2);font-size:.86rem;line-height:1.3}
+.nav a:hover{background:#ece7db;text-decoration:none;color:var(--ink)}
+.nav a.active{background:var(--ink);color:var(--paper2)}
+.nav a.active .no{color:#c9b27a}
+.nav .no{font-family:'IBM Plex Mono',monospace;font-size:.7rem;font-weight:600;color:var(--silver);min-width:24px;letter-spacing:.04em}
+.nav .grp{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--silver);padding:16px 9px 5px}
+
+/* ---------- main ---------- */
+.main{padding:0 clamp(20px,4vw,64px) 120px;min-width:0}
+
+/* hero */
+.hero{padding:64px 0 30px;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--pamber-d)}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.02;letter-spacing:-.025em;margin:.35em 0 .3em}
+.hero p{max-width:60ch;color:var(--ink2);font-size:1.04rem}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--ink2)}
+.legend span{display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+/* sections */
+.chapter{padding:54px 0 10px;border-bottom:1px solid var(--rule);scroll-margin-top:14px}
+.chapter:last-of-type{border-bottom:none}
+.ch-head{display:flex;align-items:flex-start;gap:18px;margin-bottom:8px}
+.ch-no{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:.82rem;color:var(--paper2);background:var(--ink);
+  border-radius:8px;padding:7px 11px;letter-spacing:.04em;white-space:nowrap;margin-top:6px}
+.ch-no.np{background:var(--nblue-d)}
+.ch-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(1.45rem,3vw,2.1rem);letter-spacing:-.02em;line-height:1.08;margin:0}
+.ch-sub{font-size:.94rem;color:var(--ink2);margin:3px 0 0}
+.bigidea{margin:20px 0 6px;padding:16px 20px;border-left:3px solid var(--pamber);background:#f2ede2;border-radius:0 10px 10px 0}
+.bigidea b{font-family:'Space Grotesk',sans-serif}
+h3.blk{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.06rem;letter-spacing:-.01em;margin:30px 0 8px;
+  padding-bottom:5px;border-bottom:1px solid var(--rule)}
+h3.blk::before{content:"▸";color:var(--nblue);margin-right:9px;font-size:.8em}
+.chapter p{margin:.55em 0}
+.chapter ul{margin:.4em 0 .8em;padding-left:0;list-style:none}
+.chapter ul li{position:relative;padding-left:20px;margin:.32em 0}
+.chapter ul li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:2px;background:var(--nblue)}
+.chapter ul li.p::before{background:var(--pamber)}
+strong{font-weight:600}
+em.term{font-style:normal;font-weight:600;color:var(--nblue-d)}
+
+/* equation cards */
+.eq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin:16px 0}
+.eq{background:var(--paper2);border:1px solid var(--rule);border-radius:12px;padding:15px 17px;position:relative;overflow:hidden}
+.eq::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--nblue)}
+.eq .lbl{font-family:'IBM Plex Mono',monospace;font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--nblue-d);margin-bottom:5px}
+.eq .math{overflow-x:auto;font-size:.98rem}
+.eq .note{font-size:.84rem;color:#2c313a;margin-top:8px;line-height:1.5}
+
+/* exam watch */
+.watch{margin:18px 0;border:1px solid #e7c9b3;background:#fbf1e8;border-radius:12px;padding:14px 18px}
+.watch .tag{font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pamber-d);font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.watch .tag::before{content:"!";display:inline-grid;place-items:center;width:16px;height:16px;border-radius:5px;background:var(--pamber);color:#fff;font-size:.7rem;font-weight:700}
+.watch ul li::before{background:var(--pamber)}
+.watch p,.watch li{font-size:.9rem}
+
+/* data table */
+.tbl-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.84rem;font-family:'Inter',sans-serif}
+th,td{text-align:left;padding:8px 13px;border-bottom:1px solid var(--rule)}
+th{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);background:#efeadf}
+td code,.mono{font-family:'IBM Plex Mono',monospace;font-size:.92em}
+tr:hover td{background:#f1ece0}
+
+/* compare chips */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin:14px 0}
+@media(max-width:560px){.compare{grid-template-columns:1fr}}
+.compare>div{padding:14px 18px}
+.compare .a{background:#eef4f6}
+.compare .b{background:#faf0e9}
+.compare h4{margin:0 0 6px;font-family:'Space Grotesk',sans-serif;font-size:.95rem}
+.compare .a h4{color:var(--nblue-d)}
+.compare .b h4{color:var(--pamber-d)}
+.compare ul{margin:0}
+.compare li{font-size:.85rem}
+
+.foot{padding:50px 0 0;color:var(--silver);font-family:'IBM Plex Mono',monospace;font-size:.74rem;line-height:1.7}
+.no-result{display:none;padding:40px 0;color:var(--ink2);font-style:italic}
+
+.toTop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);
+  background:var(--ink);color:var(--paper2);font-size:1.1rem;cursor:pointer;display:none;place-items:center;z-index:50}
+.toTop.show{display:grid}
+
+@media print{
+  .rail,.toTop,.search{display:none}
+  .shell{grid-template-columns:1fr;max-width:none}
+  .chapter{page-break-inside:avoid;border-bottom:1px solid #ccc}
+  body{background:#fff;font-size:11pt}
+  .watch,.eq,.compare>div,th{background:#fff !important}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ================= PROCESS RAIL ================= -->
+<aside class="rail">
+  <div class="brand">EE/MSE 486<small>IC Fabrication · Review</small></div>
+  <div class="wafer-strip"></div>
+  <input id="search" class="search" type="search" placeholder="filter topics…" aria-label="filter topics">
+  <nav>
+    <ul class="nav" id="nav">
+      <li class="grp">Foundations</li>
+      <li><a href="#a1"><span class="no">A1</span>Semiconductor materials</a></li>
+      <li><a href="#c1"><span class="no">01</span>Scaling &amp; the big picture</a></li>
+      <li><a href="#c2"><span class="no">02</span>Modern CMOS flow</a></li>
+      <li class="grp">Substrate &amp; line control</li>
+      <li><a href="#c3"><span class="no">03</span>Crystal growth · point defects</a></li>
+      <li><a href="#c4"><span class="no">04</span>Cleaning · gettering · yield</a></li>
+      <li class="grp">Patterning</li>
+      <li><a href="#c5"><span class="no">05</span>Lithography</a></li>
+      <li class="grp">Unit processes</li>
+      <li><a href="#c6"><span class="no">06</span>Oxidation &amp; Si/SiO₂</a></li>
+      <li><a href="#c7"><span class="no">07</span>Diffusion &amp; doping</a></li>
+      <li><a href="#c8"><span class="no">08</span>Ion implantation &amp; TED</a></li>
+      <li><a href="#c9"><span class="no">09</span>Etching</a></li>
+      <li><a href="#c10"><span class="no">10</span>Deposition</a></li>
+      <li><a href="#cpl"><span class="no">10b</span>Planarization</a></li>
+      <li><a href="#c11"><span class="no">11</span>Backend / interconnect</a></li>
+      <li class="grp">Reference</li>
+      <li><a href="#symbols"><span class="no">§</span>Symbols &amp; units</a></li>
+    </ul>
+  </nav>
+</aside>
+
+<!-- ================= MAIN ================= -->
+<main class="main">
+
+  <header class="hero" data-search="overview how to use">
+    <div class="eyebrow">Integrated Circuit Fabrication · Plummer &amp; Griffin</div>
+    <h1>Everything the<br>course covered, in<br>one place.</h1>
+    <p>A working review of EE/MSE 486 — written as a personal study guide. Each chapter is a process step: the key physics, the equations you actually use, and the distinctions that are easy to mix up. Use the rail to jump around, the filter box to find a concept, or print the whole thing as a study sheet.</p>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--nblue)"></i>key equation</span>
+      <span><i class="dot" style="background:var(--pamber)"></i>common mistakes</span>
+      <span><i class="dot" style="background:var(--ink)"></i>process step</span>
+    </div>
+  </header>
+
+  <!-- ===================== APPENDIX 1 ===================== -->
+  <section class="chapter" id="a1" data-search="appendix semiconductor materials fermi carrier concentration intrinsic doping np ni2 band gap density of states">
+    <div class="ch-head">
+      <div class="ch-no np">A1</div>
+      <div><h2 class="ch-title">Semiconductor materials review</h2>
+      <p class="ch-sub">Background that every later chapter assumes.</p></div>
+    </div>
+    <div class="bigidea"><b>The one relation to keep:</b> in equilibrium, regardless of doping, \(np = n_i^2\). Everything else (which carrier dominates, where \(E_F\) sits) follows from charge neutrality plus this.</div>
+
+    <h3 class="blk">Carriers &amp; the Fermi level</h3>
+    <ul>
+      <li>Free carriers come from breaking bonds; one broken bond makes an electron <em class="term">and</em> a hole. Wider bandgap → fewer carriers, lower leakage, higher operating temperature (why SiC/GaN matter).</li>
+      <li>Occupation follows Fermi–Dirac; for \(E-E_F \gg kT\) it collapses to a Boltzmann tail. \(E_F\) is the energy where occupation = ½.</li>
+      <li>Doping moves \(E_F\): up toward \(E_C\) for n-type, down toward \(E_V\) for p-type. Intrinsic puts \(E_F\) near midgap.</li>
+    </ul>
+    <div class="eq-grid">
+      <div class="eq"><div class="lbl">Carrier × density</div><div class="math">\[ np = n_i^2 = N_C N_V e^{-E_G/kT} \]</div><div class="note">Holds in doped material too — the workhorse identity.</div></div>
+      <div class="eq"><div class="lbl">n-type (full ionization)</div><div class="math">\[ n = N_D - N_A,\quad p = n_i^2/n \]</div><div class="note">p-type is the mirror: \(p=N_A-N_D\).</div></div>
+      <div class="eq"><div class="lbl">Si intrinsic conc.</div><div class="math">\[ n_i \approx 3.9\times10^{16}\,T^{3/2}e^{-0.605\,\text{eV}/kT} \]</div><div class="note">≈ 1.45×10¹⁰ cm⁻³ at room T; ~7×10¹⁸ at 1000 °C — huge at process temps.</div></div>
+      <div class="eq"><div class="lbl">Position of E_F</div><div class="math">\[ n = n_i e^{(E_F-E_i)/kT} \]</div><div class="note">Lets you place \(E_F\) from a known carrier concentration.</div></div>
+      <div class="eq"><div class="lbl">Resistivity</div><div class="math">\[ \rho=\frac{1}{q(\mu_n n+\mu_p p)} \]</div><div class="note">Conductivity \(\sigma=1/\rho\); drift \(J=\sigma\mathscr{E}\).</div></div>
+    </div>
+    <div class="watch"><div class="tag">Why this matters later</div>
+      <p>Because \(n_i\) is enormous at 900–1100 °C, a region that looks "heavily doped" at room temperature can be <strong>intrinsic at the diffusion temperature</strong>. That single fact controls field-aided diffusion, charged point-defect concentrations, and OED — it comes back in Chapters 3, 6, and 7.</p></div>
+  </section>
+
+  <!-- ===================== CH 1 ===================== -->
+  <section class="chapter" id="c1" data-search="introduction moore law dennard scaling finfet gaa euv tcad node history transistor">
+    <div class="ch-head">
+      <div class="ch-no">01</div>
+      <div><h2 class="ch-title">Scaling &amp; the big picture</h2>
+      <p class="ch-sub">Where the technology came from and why it got hard.</p></div>
+    </div>
+    <div class="bigidea"><b>Through ~2000, ideal (Dennard) scaling did the work for free.</b> After that, voltage stopped scaling, power became the wall, and density now comes from new materials, new device shapes, and 3D — not just shrinking.</div>
+
+    <h3 class="blk">Dennard scaling and its end</h3>
+    <ul>
+      <li>Ideal scaling: shrink every dimension and the oxide by \(1/\kappa\), raise doping by \(\kappa\), drop voltage by \(1/\kappa\). Delay, power-per-device all fall; <strong>power density stays constant</strong>.</li>
+      <li>It ended because \(V_{DD}\) stopped scaling — subthreshold slope is floored at \(\tfrac{kT}{q}\ln 10 \approx 60\) mV/decade, so you can't lower \(V_T\) (and \(V_{DD}\)) without leakage exploding. Power capped clock frequency → industry pivoted to multicore.</li>
+    </ul>
+    <h3 class="blk">What replaced free scaling</h3>
+    <ul>
+      <li class="p">Strained Si (90 nm) → high-κ metal gate (45 nm) → FinFET (22 nm) → gate-all-around / stacked nanosheet (today). "Node names" are now marketing, not a physical length.</li>
+      <li>3D as a density path: 3D NAND, chiplets / advanced packaging.</li>
+      <li><em class="term">TCAD</em> = process simulator (predicts structure from process recipe) feeding a device simulator (predicts I–V). The whole course is the model library behind the process simulator.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== CH 2 ===================== -->
+  <section class="chapter" id="c2" data-search="cmos process flow 28nm finfet sti well threshold adjust halo ldd spacer source drain silicide high-k metal gate beol damascene masks integration">
+    <div class="ch-head">
+      <div class="ch-no">02</div>
+      <div><h2 class="ch-title">Modern CMOS process flow</h2>
+      <p class="ch-sub">The 28 nm planar flow — how the unit processes actually get used together.</p></div>
+    </div>
+    <div class="bigidea"><b>This chapter is the scaffold for the whole class.</b> Oxidation, implant, etch, deposition are studied alone, but the real challenge is integrating ~16 masks of them in sequence so every later step survives the earlier ones.</div>
+
+    <h3 class="blk">Front-end sequence (know the order)</h3>
+    <ul>
+      <li><strong>STI isolation:</strong> pad oxide + nitride → etch trench → liner oxidation (nitride blocks the top) → LPCVD oxide fill (no voids!) → CMP with nitride as polish-stop → strip nitride.</li>
+      <li><strong>Wells:</strong> masked B⁺ (p-well) and P⁺ (n-well) implants → 1000 °C anneal redistributes &amp; repairs damage. Annealed wells ≈ one-sided Gaussian; as-implanted profiles show channeling.</li>
+      <li><strong>V<sub>T</sub> adjust</strong> implants (shallow, low dose) → dummy poly gate (temporary, gate-last flow).</li>
+      <li><strong>Halo / pocket</strong> (tilted, anti-punchthrough) → <strong>LDD / extensions</strong> (very shallow) → conformal dielectric → anisotropic etch leaves <strong>sidewall spacers</strong> → deep <strong>S/D</strong> implants offset by the spacer.</li>
+      <li class="p">Millisecond / spike anneal (e.g. 1000 °C, 20 ms) activates dopants with minimal diffusion — fights TED (Ch 8).</li>
+      <li><strong>Silicide</strong> (self-aligned salicide): deposit Ti/Ni/Co → react over Si only → strip unreacted metal/nitride → low sheet resistance.</li>
+      <li><strong>Gate-last HKMG:</strong> remove dummy poly → ALD HfO₂ high-κ + TiN/TaN workfunction metals (tuned separately for NMOS/PMOS) → Al fill → CMP.</li>
+    </ul>
+    <h3 class="blk">Back-end (BEOL)</h3>
+    <ul>
+      <li>Contacts: TiN liner + W plug + CMP. Then repeat 10–15× of: ILD deposit (low-κ) → <strong>Cu dual damascene</strong> (etch via+trench, barrier + Cu seed, electroplate, CMP). No Cu etching — that's the whole point of damascene.</li>
+    </ul>
+    <h3 class="blk">FinFET variant</h3>
+    <ul>
+      <li>Fin patterning (nitride hard mask, deep anisotropic etch) → oxide fill + CMP + recess to expose fins → dummy gate → spacers → S/D usually by <strong>epitaxial SiGe regrowth</strong> (faceted, raised) instead of implant (amorphization/shadowing make implant tricky on fins) → HKMG replacement gate.</li>
+    </ul>
+    <div class="watch"><div class="tag">Integration logic to articulate</div>
+      <p>For any step ask: <em>what does it have to be selective to, and what must survive it?</em> Nitride survives the STI liner oxidation and acts as a polish stop; the spacer converts a deposited thickness into a sub-lithographic lateral offset; gate-last exists so the high-κ stack never sees the hot S/D anneal.</p></div>
+  </section>
+
+  <!-- ===================== CH 3 ===================== -->
+  <section class="chapter" id="c3" data-search="crystal growth czochralski float zone miller indices segregation coefficient point defects vacancy interstitial charged defects k0 oxygen carbon">
+    <div class="ch-head">
+      <div class="ch-no np">03</div>
+      <div><h2 class="ch-title">Crystal growth &amp; point defects</h2>
+      <p class="ch-sub">Where the wafer comes from, and the V/I defects that drive every later diffusion model.</p></div>
+    </div>
+    <div class="bigidea"><b>Point defects (vacancies V and self-interstitials I) are "fundamental."</b> Their equilibrium concentrations are set by temperature and Fermi level; non-equilibrium V/I from oxidation, nitridation, and implants are what make dopants move in weird ways later.</div>
+
+    <h3 class="blk">Growing the crystal</h3>
+    <ul>
+      <li><em class="term">Czochralski (CZ):</em> pull a seed from a melt held near 1417 °C. Essentially all IC wafers. Picks up O (~10¹⁸) and C (~10¹⁶) from the crucible — the O is the basis of intrinsic gettering (Ch 4).</li>
+      <li><em class="term">Float zone (FZ):</em> crucible-free, purer, used for power devices; limited to ~6″. Impurities stay in the molten zone → refining.</li>
+      <li>Max CZ pull rate is set by heat balance: latent heat + conduction up the crystal = radiation away.</li>
+    </ul>
+    <h3 class="blk">Dopant segregation during growth</h3>
+    <div class="eq-grid">
+      <div class="eq"><div class="lbl">Segregation coeff.</div><div class="math">\[ k_0 = C_S/C_L \]</div><div class="note">Most dopants \(k_0<1\) → prefer the liquid → melt enriches as you pull.</div></div>
+      <div class="eq"><div class="lbl">Crystal profile</div><div class="math">\[ C_S = C_0 k_0 (1-f)^{k_0-1} \]</div><div class="note">\(f\)=fraction frozen. B (\(k_0\)≈0.8) → flat; Sb (\(k_0\)≈0.02) → large axial variation.</div></div>
+    </div>
+
+    <h3 class="blk">Point defects — the part that matters</h3>
+    <ul>
+      <li>Equilibrium \(C_I^*, C_V^*\) rise exponentially with T. They are <strong>orders of magnitude above dopant diffusivities</strong> but <strong>below</strong> \(n_i\) and doping levels.</li>
+      <li>V and I exist in <strong>charged states</strong> with levels in the gap. In n-type, \(V^-\) and \(V^=\) dominate; in p-type, \(V^+\) dominates — because \(E_F\) position changes which states are filled.</li>
+    </ul>
+    <div class="eq-grid">
+      <div class="eq"><div class="lbl">General equilibrium form</div><div class="math">\[ C_{V0}^{*},C_{I0}^{*}=N_S\,e^{S_f/k}\,e^{-H_f/kT} \]</div><div class="note">\(N_S\)=site density; \(H_f\)=formation enthalpy.</div></div>
+      <div class="eq"><div class="lbl">Equilibrium interstitial (neutral)</div><div class="math">\[ C_{I0}^{*}\approx 5\times10^{22}\,e^{-2.36\,\text{eV}/kT} \]</div><div class="note">e.g. ≈ 2.3×10¹³ cm⁻³ at 1000 °C.</div></div>
+      <div class="eq"><div class="lbl">Equilibrium vacancy (neutral)</div><div class="math">\[ C_{V0}^{*}\approx 2.31\times10^{21}\,e^{-1.08\,\text{eV}/kT} \]</div><div class="note">≈ 1.2×10¹⁷ cm⁻³ at 1000 °C — both still below \(n_i\) &amp; doping.</div></div>
+      <div class="eq"><div class="lbl">Self-diffusion via I and V</div><div class="math">\[ D_I\!\approx\!600e^{-2.44/kT},\;\; D_V\!\approx\!13e^{-2.92/kT} \]</div><div class="note">cm²/s. Far faster than dopant diffusivities (Ch 7).</div></div>
+      <div class="eq"><div class="lbl">Charged vacancy</div><div class="math">\[ C_{V^-}^{*}=\tfrac{n}{n_i}\,C_{V0}^{*}e^{(E_{V^-}-E_i)/kT} \]</div><div class="note">∝ \(n/n_i\): n-regions hold more \(V^-,V^=\); \(C_{V^+}^*\!\propto p/n_i\) in p-type.</div></div>
+      <div class="eq"><div class="lbl">Float-zone refining profile</div><div class="math">\[ C_S(x)=C_0\!\left[1-(1-k_0)e^{-k_0 x/L}\right] \]</div><div class="note">Small \(k_0\) → impurity swept out of the grown crystal.</div></div>
+    </div>
+    <div class="watch"><div class="tag">Common mistakes</div>
+      <p>Extrinsic, heavily-doped regions carry <strong>higher charged point-defect concentrations</strong> at process temperature. That's the mechanism behind faster oxidation of heavily-doped Si (Ch 6) and concentration-dependent diffusion (Ch 7) — be ready to say <em>why</em>, not just that it happens.</p></div>
+  </section>
+
+  <!-- ===================== CH 4 ===================== -->
+  <section class="chapter" id="c4" data-search="cleanroom rca clean gettering intrinsic extrinsic yield poisson negative binomial cp cpk defect density contamination metal alkali oxidation reduction">
+    <div class="ch-head">
+      <div class="ch-no">04</div>
+      <div><h2 class="ch-title">Cleaning, gettering &amp; yield</h2>
+      <p class="ch-sub">Keeping killers out (clean room), off (RCA), and away from devices (gettering) — then counting the survivors.</p></div>
+    </div>
+    <div class="bigidea"><b>Three tiers of contamination control:</b> clean factory → wafer cleaning → gettering. Then yield models turn defect density into the number that pays the bills.</div>
+
+    <h3 class="blk">RCA clean — the chemistry</h3>
+    <ul>
+      <li>Works by oxidation–reduction. A strong oxidant (H₂O₂) keeps metals as soluble ions in solution instead of plating onto Si. SC-1 (high pH, NH₄OH/H₂O₂) removes particles + some metals; SC-2 (low pH, HCl/H₂O₂) removes the rest. Often an HF dip leaves an H-passivated surface.</li>
+      <li>Resist strip: H₂SO₄/H₂O₂ ("piranha") front-end; O₂ plasma ashing where metals are present.</li>
+    </ul>
+    <h3 class="blk">Gettering — make mobile, move, trap</h3>
+    <ul>
+      <li><strong>Step 1 make mobile:</strong> kick a substitutional metal into an interstitial site, \(\text{Au}_S+I\leftrightarrow \text{Au}_i\). Interstitial metals diffuse fast.</li>
+      <li><strong>Step 2 migrate:</strong> exploits the very high interstitial diffusivity (Ti is hard to getter — low D).</li>
+      <li><strong>Step 3 trap:</strong> at damage / N⁺ regions / SiO₂-precipitate dislocations.</li>
+    </ul>
+    <div class="compare">
+      <div class="a"><h4>Intrinsic gettering</h4><ul>
+        <li>Supersaturated CZ <strong>oxygen precipitates</strong> as SiO₂ in the bulk; ~2× volume expansion → stress → trapping defects.</li>
+        <li>Needs a surface <strong>denuded zone</strong> (out-diffuse O) so devices sit in defect-free Si.</li>
+        <li>3-step thermal cycle: nucleate (low T) → grow (high T) + out-diffuse.</li></ul></div>
+      <div class="b"><h4>Extrinsic gettering</h4><ul>
+        <li>Backside damage: implant, grinding, poly, or heavy diffusion.</li>
+        <li>The only option for <strong>vertical power devices</strong> (whole bulk is active).</li>
+        <li>Not used in direct-gap compounds — lifetimes are already short.</li></ul></div>
+    </div>
+
+    <h3 class="blk">Yield models</h3>
+    <div class="eq-grid">
+      <div class="eq"><div class="lbl">Poisson</div><div class="math">\[ Y=e^{-A_C D_0} \]</div><div class="note">Random, uncorrelated defects. Under-predicts large-chip yield.</div></div>
+      <div class="eq"><div class="lbl">Negative binomial</div><div class="math">\[ Y=\left(1+\tfrac{A_C D_0}{C}\right)^{-C} \]</div><div class="note">\(C\)=clustering. \(C\!\to\!\infty\)→Poisson; \(C\!\to\!1\)→Seeds (\(1/(1{+}A_CD_0)\)).</div></div>
+      <div class="eq"><div class="lbl">Process capability</div><div class="math">\[ C_p=\frac{\text{USL}-\text{LSL}}{6\sigma},\;\; C_{pk}=\min\!\Big(\tfrac{\text{USL}-\bar X}{3\sigma},\tfrac{\bar X-\text{LSL}}{3\sigma}\Big) \]</div><div class="note">\(C_p\neq C_{pk}\) means the process isn't centered.</div></div>
+    </div>
+  </section>
+
+  <!-- ===================== CH 5 ===================== -->
+  <section class="chapter" id="c5" data-search="lithography rayleigh resolution depth of focus k1 k2 numerical aperture immersion 193 euv off-axis illumination multi-patterning pitch splitting mtf modulation transfer function diffraction photoresist">
+    <div class="ch-head">
+      <div class="ch-no">05</div>
+      <div><h2 class="ch-title">Lithography</h2>
+      <p class="ch-sub">Arguably the single most important technology in IC manufacturing — and &gt;35% of fab cost.</p></div>
+    </div>
+    <div class="bigidea"><b>Resolution and depth of focus pull against each other through NA.</b> Bigger NA sharpens the image but shrinks the usable focus window — every resolution trick (shorter λ, immersion, OAI, multi-patterning) is a way to push \(k_1\) down without paying too much DOF.</div>
+
+    <h3 class="blk">The two Rayleigh equations</h3>
+    <div class="eq-grid">
+      <div class="eq"><div class="lbl">Resolution (half-pitch)</div><div class="math">\[ R=k_1\frac{\lambda}{\text{NA}} \]</div><div class="note">Improve by ↓\(k_1\), ↓\(\lambda\), ↑NA. \(k_1\) floor ≈ 0.25 for single exposure.</div></div>
+      <div class="eq"><div class="lbl">Depth of focus</div><div class="math">\[ \text{DOF}=\pm k_2\frac{\lambda}{\text{NA}^2} \]</div><div class="note">NA² in the denominator → high-NA lenses kill DOF fast.</div></div>
+      <div class="eq"><div class="lbl">Immersion NA</div><div class="math">\[ \text{NA}=n\sin\theta \]</div><div class="note">Water \(n\)=1.44 lets NA&gt;1. 193 nm immersion is the workhorse before EUV.</div></div>
+      <div class="eq"><div class="lbl">Image contrast</div><div class="math">\[ \text{MTF}=\frac{I_{max}-I_{min}}{I_{max}+I_{min}} \]</div><div class="note">Falls as features shrink; resist needs enough MTF to develop cleanly.</div></div>
+      <div class="eq"><div class="lbl">Rayleigh (diffraction form)</div><div class="math">\[ R=\frac{0.61\,\lambda}{\text{NA}} \]</div><div class="note">Same as \(k_1\lambda/\text{NA}\) with \(k_1=0.61\) (the classic Airy limit).</div></div>
+      <div class="eq"><div class="lbl">F-number optics</div><div class="math">\[ F_\#=\frac{f}{D},\;\; R=1.22\lambda F_\#,\;\; \text{DOF}=\pm2\lambda F_\#^{\,2} \]</div><div class="note">Lens-geometry version used in the depth-of-focus / planarization argument.</div></div>
+    </div>
+
+    <h3 class="blk">Pushing past the limit</h3>
+    <ul>
+      <li><em class="term">Resolution enhancement (RET):</em> phase-shift masks, optical proximity correction (OPC), <strong>off-axis illumination</strong> (tilts the order so diffracted light still enters the pupil → effectively relaxes the pitch limit).</li>
+      <li><em class="term">Multi-patterning / pitch-splitting:</em> print dense lines in two or more interleaved exposures (LELE) or spacer-defined (SADP/SAQP) to beat the single-exposure half-pitch.</li>
+      <li><em class="term">EUV (13.5 nm):</em> below ~190 nm nothing is transparent → all-<strong>reflective</strong> optics, vacuum, multilayer mirrors. The endgame for shrinking λ.</li>
+    </ul>
+    <div class="watch"><div class="tag">Common mistakes</div>
+      <p>Watch the units of "resolution": the problems usually want <strong>minimum half-pitch</strong>, and immersion enters only through \(\text{NA}=n\sin\theta\). When off-axis illumination is allowed, the achievable pitch roughly halves versus on-axis — state that assumption explicitly.</p></div>
+  </section>
+
+  <!-- ===================== CH 6 ===================== -->
+  <section class="chapter" id="c6" data-search="oxidation deal grove linear parabolic rate constant b ba dry wet thin oxide anomaly stress locos oed ord segregation oxide charge qf qit qm qot mos capacitor cv high-k eot interface">
+    <div class="ch-head">
+      <div class="ch-no np">06</div>
+      <div><h2 class="ch-title">Oxidation &amp; the Si/SiO₂ interface</h2>
+      <p class="ch-sub">The interface that made silicon win — plus the model that predicts how thick the oxide grows.</p></div>
+    </div>
+    <div class="bigidea"><b>Deal–Grove: oxidant diffuses through the existing oxide, then reacts at the Si/SiO₂ interface.</b> Two limits — thin/early oxide is reaction-limited (linear in time), thick oxide is diffusion-limited (parabolic).</div>
+
+    <h3 class="blk">Deal–Grove growth law</h3>
+    <div class="eq-grid">
+      <div class="eq"><div class="lbl">Linear–parabolic</div><div class="math">\[ x_0^2 + A x_0 = B(t+\tau) \]</div><div class="note">Solve the quadratic for \(x_0\); \(\tau\) absorbs any initial oxide \(x_i\).</div></div>
+      <div class="eq" style="border-left-color:var(--pamber)"><div class="lbl" style="color:var(--pamber-d)">Solve for thickness ★</div><div class="math">\[ x_0=\frac{A}{2}\!\left[\sqrt{1+\frac{4B(t+\tau)}{A^2}}-1\right] \]</div><div class="note">The form you actually plug into — gives \(x_0\) directly from \(A,B,\tau,t\).</div></div>
+      <div class="eq" style="border-left-color:var(--pamber)"><div class="lbl" style="color:var(--pamber-d)">Solve for time</div><div class="math">\[ t=\frac{x_0^2+Ax_0}{B}-\tau \]</div><div class="note">Time to grow a target thickness; subtract the \(\tau\) for any starting oxide.</div></div>
+      <div class="eq"><div class="lbl">Thin / early-time limit</div><div class="math">\[ x_0 \approx \tfrac{B}{A}(t+\tau) \]</div><div class="note"><strong>Linear regime.</strong> B/A = linear rate constant, set by interface reaction.</div></div>
+      <div class="eq"><div class="lbl">Thick / long-time limit</div><div class="math">\[ x_0^2 \approx B\,t \]</div><div class="note"><strong>Parabolic regime.</strong> B = parabolic rate constant, set by oxidant diffusion.</div></div>
+      <div class="eq"><div class="lbl">Arrhenius constants</div><div class="math">\[ B,\;B/A = C\,e^{-E_a/kT} \]</div><div class="note">Wet ≫ dry because \(C^*\) (oxidant solubility) is larger for H₂O.</div></div>
+      <div class="eq"><div class="lbl">What B and B/A are</div><div class="math">\[ B=\frac{2DC^*}{N_1},\quad \frac{B}{A}=\frac{k_s C^*}{N_1} \]</div><div class="note">B ← oxidant diffusion \(D\); B/A ← interface reaction \(k_s\). \(N_1\)=oxide molecule density.</div></div>
+      <div class="eq"><div class="lbl">Initial-oxide offset</div><div class="math">\[ \tau=\frac{x_i^2}{B}+\frac{x_i}{B/A} \]</div><div class="note">How a pre-existing oxide \(x_i\) enters the growth law.</div></div>
+      <div class="eq"><div class="lbl">Interface concentration</div><div class="math">\[ C_i=\frac{C^*}{1+k_s x_0/D},\quad F_2=\frac{D(C^*-C_i)}{x_0}=k_s C_i=F_3 \]</div><div class="note">Diffusion flux = reaction flux in steady state — the derivation's heart.</div></div>
+    </div>
+
+    <h3 class="blk">Reading the oxidation rate table ★</h3>
+    <div class="eq-grid">
+      <div class="eq" style="border-left-color:var(--pamber)"><div class="lbl" style="color:var(--pamber-d)">Table form</div><div class="math">\[ B=C_1 e^{-E_1/kT},\quad B/A=C_2 e^{-E_2/kT} \]</div><div class="note">Rate tables give \(C_1,E_1,C_2,E_2\) per ambient — in μm²/hr and μm/hr.</div></div>
+      <div class="eq" style="border-left-color:var(--pamber)"><div class="lbl" style="color:var(--pamber-d)">Orientation — table is ⟨111⟩</div><div class="math">\[ (B/A)_{100}=\frac{(B/A)_{111}}{1.68}\approx0.6\,(B/A)_{111} \]</div><div class="note">B is orientation-independent. For a ⟨100⟩ wafer, <em>divide the tabulated B/A by 1.68</em>.</div></div>
+      <div class="eq" style="border-left-color:var(--pamber)"><div class="lbl" style="color:var(--pamber-d)">Partial-pressure scaling</div><div class="math">\[ B\propto p_{O_2},\quad B/A\propto p_{O_2}^{\,n} \]</div><div class="note">In a 20% O₂/80% N₂ ambient, scale by the O₂ fraction. \(n\)=1 typical; a problem may set \(n\)=0.5 for the linear/thin term.</div></div>
+      <div class="eq"><div class="lbl">Thin-oxide term parameters</div><div class="math">\[ C=C_0e^{-E_A/kT};\;C_0=3.6\times10^{8}\tfrac{\mu m}{hr},E_A=2.35\,\text{eV},L=7\,\text{nm} \]</div><div class="note">Add \(Ce^{-x_0/L}\) to \(\tfrac{B}{2x_0+A}\) for the <em>initial</em> rate on thin oxide.</div></div>
+    </div>
+    <div class="watch"><div class="tag">Linear vs parabolic — decide first</div>
+      <p>Compute \(\tfrac{B}{2x_0+A}\) and compare \(2x_0\) to \(A\). If \(x_0\ll A/2\) you're <strong>reaction-limited</strong> (linear, rate ≈ B/A); if \(x_0\gg A/2\), <strong>diffusion-limited</strong> (parabolic, rate ≈ B/2x₀). For 50 nm dry oxide at 1000 °C, \(A\) is large → still interface-reaction-limited.</p></div>
+
+    <h3 class="blk">Corrections to memorize the meaning of</h3>
+    <ul>
+      <li><strong>Orientation:</strong> affects B/A (interface bond density), not B. \((B/A)_{111} = 1.68\,(B/A)_{100}\) — (111) packs more bonds so it reacts faster.</li>
+      <li class="p"><strong>Thin dry-O₂ anomaly:</strong> &lt;~20 nm grows faster than Deal–Grove predicts; modeled with an extra \(Ce^{-x_0/L}\) term.</li>
+      <li><strong>Heavy doping:</strong> oxidizes faster — the effect is in <strong>B/A, not B</strong> — via a higher total vacancy concentration in extrinsic Si.</li>
+      <li><strong>2D / stress:</strong> corners retard oxidation (stress-dependent reaction rate, diffusivity, and viscous flow). Concave (holes) retard more than convex (cylinders); worse at lower T. Drives LOCOS bird's-beak and STI corner shapes.</li>
+    </ul>
+
+    <div class="eq-grid">
+      <div class="eq"><div class="lbl">Thin dry-O₂ correction</div><div class="math">\[ \frac{dx_0}{dt}=\frac{B}{2x_0+A}+C\,e^{-x_0/L} \]</div><div class="note">Extra term restores the fast initial growth Deal–Grove misses (&lt;~20 nm).</div></div>
+      <div class="eq"><div class="lbl">Orientation factor</div><div class="math">\[ (B/A)_{111}=1.68\,(B/A)_{100} \]</div><div class="note">Affects B/A only — more interface bonds on (111).</div></div>
+      <div class="eq"><div class="lbl">Stress-dependent rate / D</div><div class="math">\[ \frac{B}{A}=\Big(\tfrac{B}{A}\Big)_0 e^{-\sigma_n V_r/kT},\;\; D=D_0 e^{-pV_D/kT} \]</div><div class="note">Plus nonlinear viscosity \(\mu=\mu_0\,\tfrac{\sigma_t V_\mu/2kT}{\sinh(\sigma_t V_\mu/2kT)}\) → corner retardation.</div></div>
+      <div class="eq"><div class="lbl">Heavy-doping correction</div><div class="math">\[ \Big(\tfrac{B}{A}\Big)_{dop}=\Big(\tfrac{B}{A}\Big)_i\!\left[1+2.6\times10^{3}e^{-1.1/kT}\!\left(\tfrac{V^*}{V_i^*}-1\right)\right] \]</div><div class="note">Extrinsic Si oxidizes faster via excess vacancies — in B/A, not B.</div></div>
+    </div>
+
+    <h3 class="blk">Point-defect side effects: OED &amp; ORD</h3>
+    <ul>
+      <li>Oxidation <strong>injects interstitials</strong> (\((1{+}2\gamma)\text{Si}+2O_I+2\beta V\to SiO_2+2\gamma I\)). I-diffusers (B, P) speed up → <em class="term">OED</em>. By consuming V, oxidation can <strong>retard</strong> V-diffusers like Sb → <em class="term">ORD</em>.</li>
+    </ul>
+
+    <h3 class="blk">Oxide charges &amp; the MOS C–V</h3>
+    <ul>
+      <li>Four charges: <strong>Q<sub>f</sub></strong> fixed positive (near interface; lowered by an inert post-oxidation anneal), <strong>Q<sub>it</sub></strong> interface traps (levels across the gap; H passivates), <strong>Q<sub>m</sub></strong> mobile ionic (Na⁺,K⁺), <strong>Q<sub>ot</sub></strong> oxide-trapped.</li>
+      <li>A simple MOS-cap C–V extracts \(t_{ox}, N_D, Q_f, Q_{it}\): HF and LF curves differ where inversion charge can/can't follow; \(Q_f\) shifts the curve sideways, \(Q_{it}\) distorts it.</li>
+    </ul>
+    <div class="eq"><div class="lbl">High-κ equivalent oxide thickness</div><div class="math">\[ \text{EOT}=\frac{3.9}{\kappa_{hi\text{-}K}}\,t_{hi\text{-}K} \]</div><div class="note">SiO₂ below ~1.0–1.2 nm leaks too much → switch to HfO₂ (45 nm node, 2007).</div></div>
+
+    <div class="watch"><div class="tag">Common mistakes</div>
+      <ul><li class="p">Mixed ambients (e.g. 50/50 O₂/N₂): only the oxidizing fraction matters — scale \(C^*\) / partial pressure; an existing oxide enters through \(\tau\).</li>
+      <li class="p">Don't confuse <strong>which constant moves</strong>: orientation &amp; doping → B/A; oxidant species (wet vs dry) → both, dominated by \(C^*\).</li>
+      <li class="p"><strong>OED/ORD ≠ segregation.</strong> OED/ORD is a point-defect (bulk diffusivity) effect; segregation (Ch 7) is dopant partitioning <em>at the moving interface</em>. They often appear together in an oxidation problem.</li></ul></div>
+  </section>
+
+  <!-- ===================== CH 7 ===================== -->
+  <section class="chapter" id="c7" data-search="diffusion doping fick gaussian erfc predeposition drive-in dt junction depth intrinsic diffusivity concentration dependent electric field h factor segregation kick-out frank turnbull vacancy interstitial oed ord fi fv sheet resistance irvin">
+    <div class="ch-head">
+      <div class="ch-no np">07</div>
+      <div><h2 class="ch-title">Diffusion &amp; doping</h2>
+      <p class="ch-sub">Fick's laws, the two profile shapes, and the atomistic picture that explains why \(D\) is never really constant.</p></div>
+    </div>
+    <div class="bigidea"><b>Two canonical profiles:</b> a fixed dose driven in gives a <strong>Gaussian</strong>; a held-constant surface concentration gives an <strong>erfc</strong>. Real devices break the constant-\(D\) assumption, so the atomistic V/I model is where the truth lives.</div>
+
+    <h3 class="blk">Analytic solutions</h3>
+    <div class="eq-grid">
+      <div class="eq"><div class="lbl">Fick's first law</div><div class="math">\[ F=-D\frac{\partial C}{\partial x} \]</div><div class="note">Flux down the gradient; \(D\) isotropic in the Si lattice.</div></div>
+      <div class="eq"><div class="lbl">Fick (constant D)</div><div class="math">\[ \frac{\partial C}{\partial t}=D\frac{\partial^2 C}{\partial x^2} \]</div></div>
+      <div class="eq"><div class="lbl">Gaussian — drive-in (fixed dose Q)</div><div class="math">\[ C=\frac{Q}{\sqrt{\pi Dt}}\,e^{-x^2/4Dt} \]</div><div class="note">Peak ∝ \(t^{-1/2}\) at the surface; depth ∝ \(2\sqrt{Dt}\); dose conserved.</div></div>
+      <div class="eq"><div class="lbl">erfc — predeposition (fixed C_S)</div><div class="math">\[ C=C_S\,\text{erfc}\!\left(\frac{x}{2\sqrt{Dt}}\right) \]</div><div class="note">Dose keeps increasing: \(Q=\tfrac{2}{\sqrt\pi}C_S\sqrt{Dt}\).</div></div>
+      <div class="eq"><div class="lbl">Successive steps</div><div class="math">\[ (Dt)_{eff}=\sum_i D_i t_i \]</div><div class="note">Add the \(Dt\) products (constant-\(D\) only).</div></div>
+      <div class="eq" style="border-left-color:var(--pamber)"><div class="lbl" style="color:var(--pamber-d)">Junction depth — Gaussian ★</div><div class="math">\[ x_j=\sqrt{4Dt\,\ln\!\frac{C(0)}{C_B}},\quad C(0)=\frac{Q}{\sqrt{\pi Dt}} \]</div><div class="note">Set \(C(x_j)=C_B\) (background) and solve. The bread-and-butter drive-in answer.</div></div>
+      <div class="eq" style="border-left-color:var(--pamber)"><div class="lbl" style="color:var(--pamber-d)">Junction depth — erfc</div><div class="math">\[ x_j=2\sqrt{Dt}\;\text{erfc}^{-1}\!\Big(\frac{C_B}{C_S}\Big) \]</div><div class="note">Predeposition case; read \(\text{erfc}^{-1}\) off a table.</div></div>
+    </div>
+    <div class="compare">
+      <div class="a"><h4>Predeposition (erfc)</h4><ul><li>Surface concentration pinned at solid solubility.</li><li>Dose grows with \(\sqrt{Dt}\).</li><li>Sets the dose.</li></ul></div>
+      <div class="b"><h4>Drive-in (Gaussian)</h4><ul><li>Dose fixed (implant), surface conc. drops.</li><li>Redistributes to target \(x_j\) and \(C_S\).</li><li>Sets the depth/profile.</li></ul></div>
+    </div>
+
+    <h3 class="blk">When D ≠ constant (the real cases)</h3>
+    <ul>
+      <li><strong>Intrinsic D:</strong> \(D=D_0 e^{-E_A/kT}\). Know "fast" (B, P, In) vs "slow" (As, Sb, Si) diffusers; solubility also matters in dopant choice.</li>
+      <li><strong>E-field enhancement:</strong> above \(n_i\), faster carriers set up a field that drags ions. \(D\to hD\) with \(h=1+\tfrac{C}{\sqrt{C^2+4n_i^2}}\) → up to 2× at high concentration.</li>
+      <li><strong>Concentration-dependent D:</strong> charged-defect terms, \(D=D_0+D^-\!\tfrac{n}{n_i}+D^=\!(\tfrac{n}{n_i})^2\) (and \(D^+,D^{++}\) for p-type). Must solve numerically.</li>
+      <li><strong>Segregation at interfaces:</strong> \(m=C_{Si}/C_{SiO_2}\) ≈ 0.3 for boron (boron <strong>depletes</strong> into a growing oxide), ~10 for As/Sb/P (they <strong>pile up</strong>).</li>
+    </ul>
+
+    <h3 class="blk">Reading the diffusivity table ★</h3>
+    <p>Diffusivity tables list <span class="mono">D0.0 / D0.E / D-.0 / D-.E / D=.0 / D=.E / D+.0 / D+.E</span> per dopant. <span class="mono">.0</span> is the prefactor, <span class="mono">.E</span> is the activation energy. Build each charged component and sum:</p>
+    <div class="eq-grid">
+      <div class="eq" style="border-left-color:var(--pamber)"><div class="lbl" style="color:var(--pamber-d)">Assemble D from the table</div><div class="math">\[ D=h\!\left[D^0+D^-\tfrac{n}{n_i}+D^{=}\!\Big(\tfrac{n}{n_i}\Big)^2+D^+\tfrac{p}{n_i}\right] \]</div><div class="note">Each \(D^{x}=(\text{Dx.0})\,e^{-(\text{Dx.E})/kT}\). Drop terms with no table entry for that dopant.</div></div>
+      <div class="eq"><div class="lbl">Which terms matter</div><div class="math">\[ \text{B}\!:D^0,D^+\;\;|\;\;\text{P,As,Sb}\!:D^0,D^-,D^{=} \]</div><div class="note">Use \(n/n_i\) for donors, \(p/n_i\) for acceptors. If \(C<n_i\) at temperature → just \(D^0\) and \(h\!\approx\!1\).</div></div>
+      <div class="eq"><div class="lbl">n<sub>i</sub> at temperature</div><div class="math">\[ n_i=\sqrt{B_{Si}}\,T^{3/2}e^{-E_G/2kT}\approx7\times10^{18}\,(1000\,°\text{C}) \]</div><div class="note">Needed before you can form \(n/n_i\). \(B_{Si}=2.23\times10^{31}\,\text{K}^{-3}\text{cm}^{-6}\).</div></div>
+    </div>
+
+    <h3 class="blk">Atomistic mechanisms (the deep view)</h3>
+    <ul>
+      <li>Dopants pair with point defects: <strong>vacancy-assisted</strong> (\(A+V\!\leftrightarrow\!AV\)) and <strong>kick-out / interstitialcy</strong> (\(A+I\!\leftrightarrow\!AI\)). Kick-out and Frank–Turnbull are mathematically identical forms.</li>
+      <li>Each dopant has a fractional split \(f_I, f_V\): B,P almost pure I; Sb almost pure V; As mixed. This predicts the sign of OED vs ORD.</li>
+    </ul>
+    <div class="eq-grid">
+      <div class="eq"><div class="lbl">Defect-dependent diffusivity</div><div class="math">\[ D_A^{eff}=D_A^*\!\left[f_I\tfrac{C_I}{C_I^*}+f_V\tfrac{C_V}{C_V^*}\right] \]</div><div class="note">Raise \(C_I\) (oxidation, implant) → OED for I-diffusers.</div></div>
+      <div class="eq"><div class="lbl">Fast I–V recombination limit</div><div class="math">\[ C_I C_V = C_I^* C_V^* \]</div><div class="note">So injecting I <em>lowers</em> \(C_V\) → retards V-diffusers (ORD of Sb).</div></div>
+      <div class="eq"><div class="lbl">Pair law of mass action</div><div class="math">\[ C_{AI}=k\,C_A C_I \]</div><div class="note">Equilibrium between dopant \(A\) and the mobile \(AI\) pair.</div></div>
+      <div class="eq"><div class="lbl">Coupled diffusion flux</div><div class="math">\[ F_{AI}=-d_{AI}\!\left(kC_I\frac{\partial C_A}{\partial x}+kC_A\frac{\partial C_I}{\partial x}\right) \]</div><div class="note">2nd term: a <em>defect</em> gradient drives dopant flux (emitter push, OED).</div></div>
+    </div>
+    <div class="watch"><div class="tag">Common mistakes</div>
+      <ul><li class="p"><strong>Gaussian drive-in peak sits at the surface</strong> (one-sided), not buried — unless it's a buried implant with no surface source. Solve \(x_j\) from \(C(x_j)=C_B\).</li>
+      <li class="p"><strong>Predep then drive-in:</strong> predep dose \(Q=\tfrac{2}{\sqrt\pi}C_S\sqrt{Dt}\); the two steps' \(Dt\) <em>add</em>. A drive-in only <em>broadens/deepens</em> — if the predep already overshoots a target shallow \(x_j\), no drive-in can fix it (state this).</li>
+      <li class="p">An <strong>erfc</strong> for a given \(Dt\) ≈ a one-sided <strong>Gaussian with 0.7 Dt</strong> — a handy approximation.</li>
+      <li class="p">Sheet resistance ties profile → device: \(\rho_S=\big[q\!\int(n{-}N_B)\mu\,dx\big]^{-1}\); use Irvin's curves to get \(C_S\) from \(\rho_S, x_j\), then back out \(Dt\) and the anneal time.</li></ul></div>
+  </section>
+
+  <!-- ===================== CH 8 ===================== -->
+  <section class="chapter" id="c8" data-search="ion implantation projected range straggle gaussian pearson channeling dose matching range scaling masking nuclear electronic stopping damage amorphization spe solid phase epitaxy plus one model 311 defects ted transient enhanced diffusion flash anneal simox smartcut lateral straggle">
+    <div class="ch-head">
+      <div class="ch-no">08</div>
+      <div><h2 class="ch-title">Ion implantation &amp; TED</h2>
+      <p class="ch-sub">The dominant doping method — precise dose, but it shreds the lattice, and repairing that damage is where the real diffusion happens.</p></div>
+    </div>
+    <div class="bigidea"><b>You implant a controlled dose at a depth, then must anneal out the damage — and that anneal triggers Transient Enhanced Diffusion (TED), the single biggest obstacle to shallow junctions.</b></div>
+
+    <h3 class="blk">As-implanted profile</h3>
+    <div class="eq-grid">
+      <div class="eq"><div class="lbl">Gaussian implant</div><div class="math">\[ C(x)=C_P\,e^{-(x-R_P)^2/2\Delta R_P^2} \]</div><div class="note">\(C_P=Q/(\sqrt{2\pi}\,\Delta R_P)\). Peak at \(R_P\), width = straggle \(\Delta R_P\).</div></div>
+      <div class="eq"><div class="lbl">After anneal</div><div class="math">\[ C=\frac{Q}{\sqrt{2\pi(\Delta R_P^2+2Dt)}}e^{-(x-R_P)^2/2(\Delta R_P^2+2Dt)} \]</div><div class="note">Straggle and diffusion add in quadrature.</div></div>
+      <div class="eq"><div class="lbl">Mask thickness</div><div class="math">\[ x_m=R_P+\Delta R_P\sqrt{2\ln\tfrac{C_P}{C_B}} \]</div><div class="note">Penetrating dose \(Q_P=\tfrac{Q}{2}\text{erfc}\big(\tfrac{x_m-R_P}{\sqrt2\,\Delta R_P}\big)\).</div></div>
+      <div class="eq"><div class="lbl">2D / lateral</div><div class="math">\[ C(x,y)=C_{ver}(x)\cdot\tfrac{1}{\sqrt{2\pi}\Delta R_{lat}}e^{-y^2/2\Delta R_{lat}^2} \]</div><div class="note">Under a mask edge the lateral profile is an erfc set by \(\Delta R_{lat}\).</div></div>
+    </div>
+    <ul>
+      <li>Real profiles are skewed → use a <strong>Pearson</strong> distribution (range, straggle, skewness, kurtosis). Light ions backscatter; heavy ions forward-scatter.</li>
+      <li><strong>Channeling:</strong> ions steer down crystal channels → deep tail. Mitigate with tilt (~7°), a screen oxide, pre-amorphization, or higher dose (self-amorphizes). Modeled as dual Pearson.</li>
+      <li><strong>Multilayer / dose-matching:</strong> see the dedicated block below .</li>
+    </ul>
+
+    <h3 class="blk">Implant through a film → dose matching ★</h3>
+    <p>A favorite: implant lands partly in a masking/cap film (oxide, nitride) and partly in the Si. You need (1) the dose that reaches the Si and (2) the peak/net-interstitial depth in the Si.</p>
+    <div class="eq-grid">
+      <div class="eq" style="border-left-color:var(--pamber)"><div class="lbl" style="color:var(--pamber-d)">Dose that enters the Si</div><div class="math">\[ Q_{Si}=\frac{Q}{2}\,\text{erfc}\!\left(\frac{x_f-R_{P,f}}{\sqrt2\,\Delta R_{P,f}}\right) \]</div><div class="note">\(x_f\)=film thickness; use the film's \(R_{P,f},\Delta R_{P,f}\). It's the area of the implant Gaussian beyond \(x_f\).</div></div>
+      <div class="eq" style="border-left-color:var(--pamber)"><div class="lbl" style="color:var(--pamber-d)">Range scaling (film ↔ Si)</div><div class="math">\[ x_{eq,Si}=x_f\frac{R_{P,Si}}{R_{P,f}} \]</div><div class="note">"How much Si the film is worth." Denser film → smaller \(R_P\) → eats more of the range.</div></div>
+      <div class="eq" style="border-left-color:var(--pamber)"><div class="lbl" style="color:var(--pamber-d)">Peak / net-I depth in Si</div><div class="math">\[ x_{peak,Si}\approx R_{P,Si}-x_{eq,Si} \]</div><div class="note">Use this depth as \(R_P\) in the \((Dt)_{TED}\) formula — not the bare \(R_{P,Si}\).</div></div>
+    </div>
+    <div class="watch"><div class="tag">How the graders want it</div>
+      <ul><li class="p">If the problem gives "1 nm oxide ≡ 1.25 nm Si," that ratio <em>is</em> \(R_{P,Si}/R_{P,film}\) — use it directly for both the erfc argument (convert \(x_f\) to Si-equivalent) and the peak shift.</li>
+      <li class="p">Check whether the peak lands in the film or the Si first: if \(R_{P,f}>x_f\), the peak is in the Si and the profile is "stretched" deeper across the interface (Si is usually less dense).</li></ul></div>
+
+    <h3 class="blk">Stopping &amp; damage</h3>
+    <div class="eq-grid">
+      <div class="eq"><div class="lbl">Total energy loss</div><div class="math">\[ \frac{dE}{dx}=-N\big[S_n(E)+S_e(E)\big] \]</div><div class="note">Nuclear + electronic, treated independently.</div></div>
+      <div class="eq"><div class="lbl">Range &amp; projected range</div><div class="math">\[ R=\frac{1}{N}\!\int_0^{E_0}\!\frac{dE}{S_n+S_e},\;\; R_P=\frac{R}{1+m_2/3m_1} \]</div></div>
+      <div class="eq"><div class="lbl">Nuclear stopping</div><div class="math">\[ S_n\!\approx\!2.8\!\times\!10^{-15}\frac{Z_1 Z_2}{(Z_1^{2/3}\!+\!Z_2^{2/3})^{1/2}}\frac{m_1}{m_1\!+\!m_2} \]</div><div class="note">eV·cm²; dominates at low E → makes displacement damage.</div></div>
+      <div class="eq"><div class="lbl">Electronic stopping</div><div class="math">\[ S_e=k\,E^{1/2},\;\; k\approx0.2\times10^{-15} \]</div><div class="note">∝ velocity; "frictional," dominates at high E.</div></div>
+      <div class="eq"><div class="lbl">Displaced atoms</div><div class="math">\[ n=\frac{E_n}{2E_d} \]</div><div class="note">e.g. 30 keV As → ~1000 displacements.</div></div>
+      <div class="eq"><div class="lbl">Amorphization energy density</div><div class="math">\[ E_{cr}=\Phi\,N\,S_n(E) \]</div><div class="note">\(\Phi\)≈5×10¹³ (As), &gt;10¹⁵ (B); buried a-layer regrows by SPE.</div></div>
+      <div class="eq" style="border-left-color:var(--pamber)"><div class="lbl" style="color:var(--pamber-d)">Damage conc. (Kinchin–Pease) ★</div><div class="math">\[ C_{dmg}(x)=\frac{E_n}{2E_d}\,C_{impl}(x) \]</div><div class="note">Each ion makes \(E_n/2E_d\) displacements (\(E_d\)≈15–18 eV). Amorphize where \(C_{dmg}\ge\) ~10% of \(N_{Si}\) (5×10²¹).</div></div>
+      <div class="eq" style="border-left-color:var(--pamber)"><div class="lbl" style="color:var(--pamber-d)">Min dose to amorphize</div><div class="math">\[ Q_{peak}=\sqrt{2\pi}\,\Delta R_P\,C_{impl}^{min};\quad Q_{surf}=Q_{peak}\,e^{R_P^2/2\Delta R_P^2} \]</div><div class="note">\(C_{impl}^{min}=C_{thresh}/(E_n/2E_d)\). Surface needs the extra \(e^{R_P^2/2\Delta R_P^2}\) (tail at \(x{=}0\)).</div></div>
+    </div>
+    <ul>
+      <li><strong>Nuclear stopping</strong> (screened-Coulomb collisions) dominates at low energy and creates the displacement damage; <strong>electronic stopping</strong> (∝ velocity, \(S_e=kE^{1/2}\)) dominates at high energy and is "frictional."</li>
+      <li>Heavy ions damage along the whole track; light ions mostly near \(R_P\). One ion can displace ~1000 atoms (\(n=E_n/2E_d\)).</li>
+      <li><strong>Amorphization</strong> above a critical energy density (\(\Phi_{cr}\)≈5×10¹³ for As, &gt;10¹⁵ for B); a buried amorphous layer regrows by <strong>solid-phase epitaxy (SPE)</strong> at ~550 °C — cleanly, with little TED, but leaving end-of-range (EOR) loops.</li>
+    </ul>
+
+    <h3 class="blk">The +1 model &amp; TED</h3>
+    <ul>
+      <li>I and V are created in equal numbers and mostly recombine fast — <strong>but each substitutional dopant atom leaves one extra interstitial</strong>. That "+1" excess is the engine of TED.</li>
+      <li>The +1 interstitials coalesce into <strong>{311} defects</strong>, which slowly evaporate I and hold a near-constant interstitial supersaturation → dopant \(D\) is enhanced 100–10,000× for a transient.</li>
+    </ul>
+    <div class="eq-grid">
+      <div class="eq"><div class="lbl">Enhancement (T-only)</div><div class="math">\[ \frac{C_I^{max}}{C_I^*}=1.22\times10^{-2}e^{1.19/kT} \]</div><div class="note">Depends on T, <strong>not</strong> on dose or species. Bigger at low T.</div></div>
+      <div class="eq"><div class="lbl">TED duration</div><div class="math">\[ \tau_{enh}=\frac{R_P\,Q}{d_I C_I^{max}} \]</div><div class="note">∝ dose; depends on \(R_P\) (sets the flux to the surface).</div></div>
+      <div class="eq" style="border-left-color:var(--pamber)"><div class="lbl" style="color:var(--pamber-d)">Net diffusion during TED ★</div><div class="math">\[ (Dt)_{TED}=(N^{+})\,f_I\,D_A^{*}\,\frac{R_P\,Q}{d_I C_I^{*}} \]</div><div class="note">\(N^{+}\)=excess-I per ion: <strong>1</strong> (+1 model), 1.5, or 2 (2+ model) — <em>state which</em>. \(C_I^{max}\) cancels, so the supersaturation history doesn't matter.</div></div>
+      <div class="eq"><div class="lbl">d<sub>I</sub>C<sub>I</sub>* (from table)</div><div class="math">\[ d_I C_I^{*}=51\!\cdot\!33\times10^{22}e^{-(1.8+2.96)/kT}\approx1.7\times10^{25}e^{-4.76/kT} \]</div><div class="note">cm⁻¹s⁻¹. Use D<sub>A</sub>* from the diffusivity table (intrinsic) and R<sub>P</sub> at the <em>net-interstitial</em> depth.</div></div>
+      <div class="eq"><div class="lbl">Interstitial flux to surface</div><div class="math">\[ \text{Flux}=d_I\frac{\partial C_I}{\partial x}=\frac{d_I C_I^{max}}{R_P} \]</div><div class="note">Why \(\tau_{enh}\) depends on \(R_P\): it sets how fast {311}s drain.</div></div>
+    </div>
+    <div class="watch"><div class="tag">Common mistakes</div>
+      <ul><li class="p"><strong>Counter-intuitive result:</strong> 800 °C can give <em>more</em> total diffusion than 1000 °C, because TED enhancement is larger at low T and the diffusion activation is below the self-interstitial one. Hence high-T / short-t <strong>spike &amp; flash anneals</strong>.</li>
+      <li class="p">For "excess \(Dt\) from implant damage" problems, use the +1 model with \((Dt)_{TED}\) above — quote the +1 (or +1.5) assumption you're using.</li></ul></div>
+    <div class="watch"><div class="tag">Conceptual favorites</div>
+      <ul><li class="p"><strong>Ge pre-amorphization, two effects on a B junction:</strong> (1) damage kills channeling → shallower as-implanted B; (2) below the amorphization dose the extra interstitials <em>add</em> to TED → deeper, but above it the amorphized layer regrows at near-equilibrium defect levels → <em>removes</em> excess I → shallower (the desired case).</li>
+      <li class="p"><strong>P predep raises a buried As layer's activation.</strong> P diffuses as P–I pairs, injecting interstitials (emitter/base push). Those I's recombine with vacancies → lower \(C_V\) → fewer As–V clusters → <em>more</em> As stays active than the same thermal cycle without P.</li>
+      <li class="p"><strong>Why RTP/flash, not furnace:</strong> interstitial transport (Si self-diffusion) has a <em>higher</em> activation energy than dopant diffusion, so TED's extra \(Dt\) is <em>larger at low T</em>. Fast ramp gets past the low-T window quickly and finishes TED at high T where it's smaller.</li></ul></div>
+
+    <h3 class="blk">Other uses</h3>
+    <ul><li><strong>SIMOX:</strong> high-dose O implant + 1300 °C anneal → buried SiO₂ (SOI). <strong>Smart-cut:</strong> H/He implant + wafer bond + anneal → blistering splits a thin layer onto a handle wafer.</li></ul>
+  </section>
+
+  <!-- ===================== CH 9 ETCH ===================== -->
+  <section class="chapter" id="c9" data-search="etching wet plasma rie reactive ion high density anisotropy selectivity af bias overetch chemical physical ion enhanced inhibitor sidewall linear model saturation adsorption barrel sputter milling cf4 etchants undercut">
+    <div class="ch-head">
+      <div class="ch-no">09</div>
+      <div><h2 class="ch-title">Etching</h2>
+      <p class="ch-sub">Remove material where you want, leave it where you don't — trading off the two things that fight: direction and selectivity.</p></div>
+    </div>
+    <div class="bigidea"><b>Selectivity comes from chemistry; anisotropy comes from physics (directional ions).</b> Modern RIE/HDP gets both by making the chemical etch happen only where ions strike.</div>
+
+    <h3 class="blk">The two knobs</h3>
+    <div class="eq-grid">
+      <div class="eq"><div class="lbl">Anisotropy</div><div class="math">\[ A_f = 1-\frac{r_{lat}}{r_{vert}} \]</div><div class="note">\(A_f=0\) isotropic (wet); \(A_f=1\) perfectly vertical.</div></div>
+      <div class="eq"><div class="lbl">Selectivity</div><div class="math">\[ S = r_1/r_2 \]</div><div class="note">Ratio of film etch rate to mask/underlayer. Want 25–50.</div></div>
+    </div>
+
+    <h3 class="blk">Three mechanisms</h3>
+    <div class="compare">
+      <div class="a"><h4>Chemical (radicals)</h4><ul><li>Reactive neutrals (F, CF₃) → volatile product (SiF₄).</li><li><strong>Isotropic, very selective.</strong> Like wet etch but dry. \(n\)≈1, low \(S_c\).</li></ul></div>
+      <div class="b"><h4>Physical (ions / sputter)</h4><ul><li>Ar⁺ momentum transfer; energy-dependent.</li><li><strong>Anisotropic, non-selective</strong>, damaging. \(n\) large, \(S_c\)≈1.</li></ul></div>
+    </div>
+    <ul>
+      <li class="p"><strong>Ion-enhanced (the synergy):</strong> the famous XeF₂+Ar⁺ result — neither alone etches Si appreciably, together they etch fast. Ions remove an inhibitor / activate the surface where they land → <strong>anisotropic AND selective</strong>. The basis of RIE.</li>
+      <li>Sloped vs vertical sidewalls come from the inhibitor-deposition-to-etch ratio (deep-RIE Bosch logic).</li>
+    </ul>
+
+    <h3 class="blk">Systems, low → high directionality</h3>
+    <ul>
+      <li><strong>Barrel</strong> (pure chemical, ashing) → <strong>plasma mode</strong> (equal-area, moderate sheath, mostly chemical) → <strong>RIE</strong> (wafer on small/powered electrode, high sheath voltage, low pressure → directional) → <strong>HDP (ICP/ECR)</strong> separates plasma density from wafer bias → high rate + good direction + low damage → <strong>ion milling</strong> (pure physical).</li>
+    </ul>
+
+    <h3 class="blk">Models</h3>
+    <div class="eq-grid">
+      <div class="eq"><div class="lbl">Linear (independent)</div><div class="math">\[ \text{rate}=\frac{S_cF_c+K_iF_i}{N} \]</div><div class="note">Chemical and ion components add. Use when they don't interact.</div></div>
+      <div class="eq"><div class="lbl">Saturation–adsorption (coupled)</div><div class="math">\[ \text{rate}=\frac{1}{N}\left(\frac{1}{S_cF_c}+\frac{1}{K_iF_i}\right)^{-1} \]</div><div class="note">Series processes: if either flux → 0, rate → 0. Models inhibitor removal.</div></div>
+      <div class="eq"><div class="lbl">Sticking coefficient</div><div class="math">\[ S_c=\frac{F_{reacted}}{F_{incident}},\quad F_{emit}=(1-S_c)F_{inc} \]</div><div class="note">Same concept used in deposition step-coverage.</div></div>
+      <div class="eq"><div class="lbl">From surface kinetics (final Q4)</div><div class="math">\[ S_c=\frac{k_r}{k_r+k_d} \]</div><div class="note">At low coverage: probability an adsorbed species reacts (\(k_r\)) vs desorbs (\(k_d\)).</div></div>
+    </div>
+    <h3 class="blk">Splitting chemical vs physical (linear model) ★</h3>
+    <p>Linear model assumes chemical etching is <em>isotropic</em> (same lateral &amp; vertical) and physical/ion etching is <em>purely vertical</em>. So the lateral rate is all chemical:</p>
+    <div class="eq-grid">
+      <div class="eq" style="border-left-color:var(--pamber)"><div class="lbl" style="color:var(--pamber-d)">Component fractions</div><div class="math">\[ \frac{r_{lat}}{r_{vert}}=\frac{\text{chem}}{\text{chem}+\text{phys}}=1-A_f \]</div><div class="note">So <strong>chemical fraction (vert) = 1−A<sub>f</sub></strong>, <strong>physical fraction = A<sub>f</sub></strong>. (e.g. A<sub>f</sub>=0.45 → 55% chemical, 45% ion.)</div></div>
+      <div class="eq" style="border-left-color:var(--pamber)"><div class="lbl" style="color:var(--pamber-d)">Max anisotropy (ion-enhanced)</div><div class="math">\[ A_f^{max}=1-\frac{\text{(pure-chem term)}}{\text{(chem + saturated ion term)}} \]</div><div class="note">Let \(K_iF_i\!\to\!\infty\): the saturation term → \(S_cF_c\). With a 0.1·S<sub>c</sub>F<sub>c</sub> spontaneous-chem term, \(A_f^{max}=1-\tfrac{0.1}{1.1}=0.91\); requires \(K_iF_i\gg S_cF_c\).</div></div>
+    </div>
+
+    <div class="watch"><div class="tag">Common mistakes</div>
+      <p>For "sidewall remaining after a spacer etch" problems: a conformal film over a step etched anisotropically with overetch leaves a spacer whose width ≈ the deposited thickness minus the overetch on the flat. Track <strong>vertical removal on the flat vs sidewall</strong> using \(A_f\), and remember overetch is specified as the flat-surface amount.</p></div>
+  </section>
+
+  <!-- ===================== CH 10 DEP ===================== -->
+  <section class="chapter" id="c10" data-search="deposition cvd lpcvd pecvd mocvd ald pvd sputtering evaporation mbe step coverage conformal sticking coefficient arrival angle n surface reaction mass transport limited epitaxy heteroepitaxy critical thickness boundary layer teos silane tungsten">
+    <div class="ch-head">
+      <div class="ch-no">10</div>
+      <div><h2 class="ch-title">Deposition</h2>
+      <p class="ch-sub">Putting films down — the trade space is composition, uniformity, step coverage, and gap fill, and it gets harder as aspect ratio climbs.</p></div>
+    </div>
+    <div class="bigidea"><b>Two numbers predict topography:</b> the arrival-angle exponent \(n\) (how directional the flux is) and the sticking coefficient \(S_c\). Low \(S_c\) lets molecules bounce into trenches → conformal. That's why CVD coats better than PVD.</div>
+
+    <h3 class="blk">CVD growth-rate regimes</h3>
+    <ul>
+      <li>Two series steps: gas-phase transport (\(h_G\)) then surface reaction (\(k_S\)). The slower one controls.</li>
+      <li><strong>Surface-reaction limited</strong> (low T): Arrhenius, very T-sensitive, but uniform → run LPCVD here. <strong>Mass-transport limited</strong> (high T): \(h_G\) roughly T-independent, gas-flow/boundary-layer controlled → epitaxy runs here.</li>
+      <li>LPCVD wins by dropping pressure: \(h_G\propto 1/P\) rises ~100×, so transport stops being limiting → can stack ~100 wafers in a hot-wall furnace.</li>
+    </ul>
+
+    <div class="eq-grid">
+      <div class="eq"><div class="lbl">CVD growth rate</div><div class="math">\[ v=\frac{k_s h_G}{k_s+h_G}\frac{C_T}{N}Y \]</div><div class="note">Series of transport \(h_G\) and reaction \(k_s\); \(Y\)=mole fraction.</div></div>
+      <div class="eq"><div class="lbl">Surface-reaction limited</div><div class="math">\[ k_s\ll h_G:\;\; v\approx\frac{C_T}{N}k_s Y \]</div><div class="note">Arrhenius, T-sensitive, uniform → LPCVD runs here.</div></div>
+      <div class="eq"><div class="lbl">Mass-transport limited</div><div class="math">\[ h_G\ll k_s:\;\; v\approx\frac{C_T}{N}h_G Y,\;\; h_G\propto\tfrac{1}{P} \]</div><div class="note">Boundary-layer controlled → epitaxy; drop \(P\) to escape it (LPCVD).</div></div>
+    </div>
+
+    <h3 class="blk">The methods (roughly high → low T)</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Method</th><th>T range</th><th>Note</th></tr></thead>
+      <tbody>
+      <tr><td><strong>CVD / epitaxy</strong></td><td>500–1100 °C</td><td>Single-crystal growth; SiCl₄→SiH₄ trade rate vs control.</td></tr>
+      <tr><td><strong>LPCVD</strong></td><td>500–800 °C</td><td>Conformal dielectrics/poly; surface-limited, uniform.</td></tr>
+      <tr><td><strong>MOCVD</strong></td><td>600–1200 °C</td><td>III-V epi from metal-organic precursors (TMGa+AsH₃→GaAs).</td></tr>
+      <tr><td><strong>PECVD</strong></td><td>300–450 °C</td><td>Plasma makes radicals → low-T films (e.g. over Al). Mass-transport-limited.</td></tr>
+      <tr><td><strong>ALD</strong></td><td>100–400 °C</td><td>Two self-limiting half-reactions → ~1 Å/cycle, atomic control (HfO₂).</td></tr>
+      <tr><td><strong>Sputter (PVD)</strong></td><td>100–300 °C</td><td>Ar⁺ knocks atoms off a target; metals/alloys. DC=conductors, RF=dielectrics.</td></tr>
+      <tr><td><strong>Evaporation</strong></td><td>line-of-sight</td><td>\(S_c\)≈1, poor step coverage; hard for alloys/refractory.</td></tr>
+      <tr><td><strong>MBE</strong></td><td>UHV</td><td>~1 ML/s, research-grade epi, too slow for volume.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="blk">Step coverage — n and S_c</h3>
+    <div class="eq-grid">
+      <div class="eq"><div class="lbl">Arrival distribution</div><div class="math">\[ F(\theta)=F_0(\cos\theta)^n \]</div><div class="note">CVD: \(n\)≈1 (isotropic). PVD/ions: \(n\gg1\) (directional).</div></div>
+      <div class="eq"><div class="lbl">Re-emission</div><div class="math">\[ F_{emit}=(1-S_c)F_{inc} \]</div><div class="note">\(S_c\)=0.3 → ~3 bounces before sticking → reaches deep into features.</div></div>
+      <div class="eq"><div class="lbl">Lattice misfit / critical thickness</div><div class="math">\[ f=\frac{a_f-a_s}{a_s};\quad h<h_c\to\text{strained},\; h>h_c\to\text{misfit dislocations} \]</div><div class="note">SiGe S/D strains the channel below \(h_c\); past it, defects relax it.</div></div>
+      <div class="eq" style="border-left-color:var(--pamber)"><div class="lbl" style="color:var(--pamber-d)">Evaporation — planar source rate ★</div><div class="math">\[ v(\theta)=\frac{R_{evap}}{\pi r^2 N}\cos\theta_{src}\cos\theta_{sub} \]</div><div class="note">Small-area source: flux ∝ cosθ/r². On a sphere with source at center, r &amp; angles are constant → uniform; otherwise \(v\propto\cos\theta\).</div></div>
+      <div class="eq" style="border-left-color:var(--pamber)"><div class="lbl" style="color:var(--pamber-d)">Step coverage by visible angle</div><div class="math">\[ \frac{v_{step}}{v_{flat}}=\frac{\int_{visible}F(\theta)\,d\theta}{\int_{full}F(\theta)\,d\theta} \]</div><div class="note">A surface next to a step "sees" only part of the source. For a 2D cosθ source, a wall adjacent to a tall step gets ≈½ the open-field rate.</div></div>
+    </div>
+    <ul>
+      <li><strong>PVD:</strong> directional, \(S_c\)≈1 → poor conformality (overhangs, keyholes). <strong>CVD:</strong> \(n\)≈1, low \(S_c\) → conformal. TEOS (\(S_c\)≈0.05–0.1) is more conformal than silane.</li>
+      <li>Heteroepitaxy strain: below a <strong>critical thickness</strong> \(h_c\) the film strains elastically; beyond it, misfit dislocations form. SiGe in PMOS source/drain uses this to compress the channel and boost hole mobility.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== PLANARIZATION ===================== -->
+  <section class="chapter" id="cpl" data-search="planarization cmp chemical mechanical polishing bpsg psg reflow etchback sacrificial spin on glass sog tungsten plug selective w depth of focus degree of planarization global local">
+    <div class="ch-head">
+      <div class="ch-no np">10b</div>
+      <div><h2 class="ch-title">Planarization</h2>
+      <p class="ch-sub">Flatten the topography so lithography keeps its depth of focus on every layer.</p></div>
+    </div>
+    <div class="bigidea"><b>As metal layers stack, topography destroys lithographic depth of focus.</b> Planarization buys back the flat surface — CMP is the modern global answer.</div>
+    <h3 class="blk">Methods, local → global</h3>
+    <ul>
+      <li><strong>Doped-glass reflow:</strong> PSG flows at 950–1100 °C, <strong>BPSG at ~800 °C</strong> (B+P lower the viscosity). First-level dielectric only — intermetal can't take the heat.</li>
+      <li><strong>Etchback</strong> of a sacrificial resist/SOG layer; <strong>spin-on glass</strong> fills like a liquid then bakes to SiO₂.</li>
+      <li><strong>W plugs:</strong> blanket CVD W (TiN glue layer) + CMP fills contacts/vias. Selective W (\(WF_6\) reduction on Si/W only) exists but suffers selectivity loss, encroachment, tunnels.</li>
+      <li><strong>CMP:</strong> chemical + mechanical polish → near-global planarity, for both dielectrics and metals (W, Cu). Degree of planarization \(=1-t^{f}_{step}/t^{i}_{step}\).</li>
+    </ul>
+    <div class="eq"><div class="lbl">Lithography link</div><div class="math">\[ \text{DOF}=\pm 2\lambda\,(F_\#)^2 \]</div><div class="note">Higher resolution → smaller DOF → can't focus top and bottom of tall topography at once → must planarize.</div></div>
+  </section>
+
+  <!-- ===================== CH 11 ===================== -->
+  <section class="chapter" id="c11" data-search="backend interconnect rc delay copper dual damascene low-k dielectric tungsten plug electromigration barrier seed electroplate capacitance resistance air gap beol metal levels">
+    <div class="ch-head">
+      <div class="ch-no">11</div>
+      <div><h2 class="ch-title">Backend / interconnect</h2>
+      <p class="ch-sub">Once transistors are fast, the wires set the speed. Lower R and C, level after level.</p></div>
+    </div>
+    <div class="bigidea"><b>Interconnect delay scales as \(\tau = R\,C\).</b> The fixes are Cu (lower ρ than Al) for R and low-κ dielectrics for C — built by damascene because you can't easily etch Cu.</div>
+    <div class="eq-grid">
+      <div class="eq"><div class="lbl">Wire resistance</div><div class="math">\[ R=\rho\,\frac{L}{WH} \]</div></div>
+      <div class="eq"><div class="lbl">Wire capacitance</div><div class="math">\[ C=\kappa\varepsilon_0\frac{WL}{x_D}+\kappa\varepsilon_0\frac{HL}{L_S} \]</div><div class="note">Plate term + line-to-line term; the second dominates at tight pitch.</div></div>
+      <div class="eq"><div class="lbl">RC delay</div><div class="math">\[ V_{out}=V_{in}\!\left(1-e^{-t/\tau}\right),\ \tau=R\,C \]</div></div>
+    </div>
+    <h3 class="blk">Cu dual damascene</h3>
+    <ul>
+      <li>Etch via + trench into ILD → barrier/adhesion (TiN/TaN) → Cu seed → electroplate fill → CMP. Repeated for a hierarchy of local → intermediate → global wires.</li>
+      <li class="p"><strong>Why damascene:</strong> (1) Cu has <em>no volatile etch product</em>, so it can't be plasma-etched — fill-and-CMP sidesteps that; (2) the CMP etchback <em>planarizes</em>, where a masked plasma etch would leave non-planar topography. CMP can "etch back" almost anything.</li>
+      <li>Low-κ ILDs (fluorinated/porous oxides, even engineered <strong>air gaps</strong> at 14 nm) cut C; barriers stop Cu from poisoning Si. Electromigration reliability bounds current density.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== SYMBOLS ===================== -->
+  <section class="chapter" id="symbols" data-search="symbols units variables nomenclature glossary meaning na numerical aperture acceptor reference key notation constants ambiguous reused">
+    <div class="ch-head">
+      <div class="ch-no np">§</div>
+      <div><h2 class="ch-title">Symbols &amp; units</h2>
+      <p class="ch-sub">Every variable in this review — what it means and the units to plug in. (Ctrl/⌘-F to jump to a symbol.)</p></div>
+    </div>
+    <div class="bigidea"><b>Read this first if a symbol looks ambiguous.</b> The same letter is reused across chapters — <span class="mono">NA</span> is the lithography <em>numerical aperture</em>, while <span class="mono">N<sub>A</sub></span> is the <em>acceptor concentration</em> in doping. Context (the chapter) tells you which.</div>
+
+    <div class="watch"><div class="tag">Same symbol, different meaning — don't mix these up</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Symbol</th><th>Could mean…</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">NA vs N<sub>A</sub></td><td><strong>Numerical aperture</strong> (litho, unitless) &nbsp;|&nbsp; <strong>Acceptor doping</strong> (cm⁻³)</td></tr>
+      <tr><td class="mono">n</td><td>Electron conc. (cm⁻³) &nbsp;|&nbsp; Refractive index (litho) &nbsp;|&nbsp; Arrival-angle exponent (dep.) &nbsp;|&nbsp; # displaced atoms (implant)</td></tr>
+      <tr><td class="mono">D</td><td>Diffusivity (cm²/s) &nbsp;|&nbsp; Lens diameter (litho) &nbsp;|&nbsp; Defect density D₀ (yield)</td></tr>
+      <tr><td class="mono">C</td><td>Concentration (cm⁻³) &nbsp;|&nbsp; Capacitance (F) &nbsp;|&nbsp; Clustering parameter (yield)</td></tr>
+      <tr><td class="mono">R</td><td>Resolution (litho) &nbsp;|&nbsp; Range / R<sub>P</sub> (implant) &nbsp;|&nbsp; Resistance (Ω, backend)</td></tr>
+      <tr><td class="mono">σ</td><td>Conductivity (Ω⁻¹cm⁻¹) &nbsp;|&nbsp; Mechanical stress (oxidation) &nbsp;|&nbsp; Std. deviation (yield)</td></tr>
+      <tr><td class="mono">μ</td><td>Carrier mobility (cm²/V·s) &nbsp;|&nbsp; Oxide viscosity (poise, oxidation)</td></tr>
+      <tr><td class="mono">f</td><td>Fraction solidified (growth) &nbsp;|&nbsp; Lattice misfit (epi) &nbsp;|&nbsp; Focal length (litho) &nbsp;|&nbsp; f<sub>I</sub>,f<sub>V</sub> defect fractions</td></tr>
+      <tr><td class="mono">τ</td><td>Deal–Grove time offset (oxidation) &nbsp;|&nbsp; TED duration (implant) &nbsp;|&nbsp; RC delay (backend)</td></tr>
+      <tr><td class="mono">k</td><td>Boltzmann constant &nbsp;|&nbsp; k₁,k₂ Rayleigh constants &nbsp;|&nbsp; rate constants k<sub>s</sub>,k<sub>r</sub>,k<sub>d</sub></td></tr>
+      <tr><td class="mono">L</td><td>Wire length (backend) &nbsp;|&nbsp; Characteristic length (float-zone, thin-oxide) &nbsp;|&nbsp; L<sub>S</sub> line spacing</td></tr>
+      </tbody>
+    </table></div></div>
+
+    <h3 class="blk">Universal constants</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Symbol</th><th>Meaning</th><th>Value / units</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">q</td><td>Elementary charge</td><td>1.602×10⁻¹⁹ C</td></tr>
+      <tr><td class="mono">k</td><td>Boltzmann constant</td><td>8.617×10⁻⁵ eV/K</td></tr>
+      <tr><td class="mono">kT</td><td>Thermal energy</td><td>0.0259 eV (300 K) · 0.110 eV (1000 °C)</td></tr>
+      <tr><td class="mono">ε₀</td><td>Permittivity of free space</td><td>8.85×10⁻¹⁴ F/cm</td></tr>
+      <tr><td class="mono">n<sub>i</sub></td><td>Si intrinsic carrier conc. (300 K)</td><td>1.45×10¹⁰ cm⁻³</td></tr>
+      <tr><td class="mono">N<sub>Si</sub></td><td>Si atomic density</td><td>5.0×10²² cm⁻³</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="blk">Carriers &amp; materials (Appendix · backend devices)</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">n, p</td><td>Electron / hole concentration</td><td>cm⁻³</td></tr>
+      <tr><td class="mono">n<sub>i</sub></td><td>Intrinsic carrier concentration</td><td>cm⁻³</td></tr>
+      <tr><td class="mono">N<sub>C</sub>, N<sub>V</sub></td><td>Effective density of states (cond./val. band)</td><td>cm⁻³</td></tr>
+      <tr><td class="mono">N<sub>D</sub>, N<sub>A</sub></td><td>Donor / acceptor doping concentration</td><td>cm⁻³</td></tr>
+      <tr><td class="mono">E<sub>G</sub></td><td>Bandgap energy (Si ≈ 1.12 eV)</td><td>eV</td></tr>
+      <tr><td class="mono">E<sub>F</sub>, E<sub>i</sub></td><td>Fermi level / intrinsic Fermi level</td><td>eV</td></tr>
+      <tr><td class="mono">E<sub>C</sub>, E<sub>V</sub></td><td>Conduction / valence band edge</td><td>eV</td></tr>
+      <tr><td class="mono">μ<sub>n</sub>, μ<sub>p</sub></td><td>Electron / hole mobility</td><td>cm²/(V·s)</td></tr>
+      <tr><td class="mono">ρ</td><td>Resistivity</td><td>Ω·cm</td></tr>
+      <tr><td class="mono">σ</td><td>Conductivity ( =1/ρ )</td><td>(Ω·cm)⁻¹</td></tr>
+      <tr><td class="mono">𝓔</td><td>Electric field</td><td>V/cm</td></tr>
+      <tr><td class="mono">J</td><td>Current density</td><td>A/cm²</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="blk">Crystal growth &amp; point defects (Ch 3)</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">k<sub>0</sub></td><td>Segregation coefficient ( C<sub>S</sub>/C<sub>L</sub> )</td><td>unitless</td></tr>
+      <tr><td class="mono">C<sub>S</sub>, C<sub>L</sub></td><td>Solid / liquid dopant concentration</td><td>cm⁻³</td></tr>
+      <tr><td class="mono">C<sub>0</sub></td><td>Initial melt doping</td><td>cm⁻³</td></tr>
+      <tr><td class="mono">f</td><td>Fraction of melt solidified</td><td>unitless (0–1)</td></tr>
+      <tr><td class="mono">C<sub>I</sub>*, C<sub>V</sub>*</td><td>Equilibrium interstitial / vacancy conc.</td><td>cm⁻³</td></tr>
+      <tr><td class="mono">C<sub>I0</sub>*, C<sub>V0</sub>*</td><td>Neutral-state equilibrium I / V conc.</td><td>cm⁻³</td></tr>
+      <tr><td class="mono">D<sub>I</sub>, D<sub>V</sub></td><td>Interstitial / vacancy diffusivity</td><td>cm²/s</td></tr>
+      <tr><td class="mono">H<sub>f</sub>, S<sub>f</sub></td><td>Defect formation enthalpy / entropy</td><td>eV / (eV·K⁻¹)</td></tr>
+      <tr><td class="mono">N<sub>S</sub></td><td>Lattice site density</td><td>cm⁻³</td></tr>
+      <tr><td class="mono">L</td><td>Characteristic (diffusion) length</td><td>cm</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="blk">Yield &amp; manufacturing (Ch 4)</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">Y</td><td>Yield</td><td>fraction (0–1)</td></tr>
+      <tr><td class="mono">A<sub>C</sub></td><td>Critical (chip) area</td><td>cm²</td></tr>
+      <tr><td class="mono">D<sub>0</sub></td><td>Defect density</td><td>cm⁻²</td></tr>
+      <tr><td class="mono">C</td><td>Clustering parameter</td><td>unitless</td></tr>
+      <tr><td class="mono">C<sub>p</sub>, C<sub>pk</sub></td><td>Process capability (spread / centered)</td><td>unitless</td></tr>
+      <tr><td class="mono">USL, LSL</td><td>Upper / lower spec limit</td><td>(units of the spec)</td></tr>
+      <tr><td class="mono">σ, X̄</td><td>Process std. deviation / mean</td><td>(units of the spec)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="blk">Lithography (Ch 5)</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">R</td><td>Resolution (min half-pitch)</td><td>nm / μm</td></tr>
+      <tr><td class="mono">NA</td><td><strong>Numerical aperture</strong> ( = n sin θ )</td><td>unitless</td></tr>
+      <tr><td class="mono">n</td><td>Refractive index of medium (air 1.0, water 1.44)</td><td>unitless</td></tr>
+      <tr><td class="mono">θ</td><td>Half-angle of acceptance cone</td><td>degrees / rad</td></tr>
+      <tr><td class="mono">λ</td><td>Exposure wavelength (193, 13.5 nm)</td><td>nm</td></tr>
+      <tr><td class="mono">k<sub>1</sub>, k<sub>2</sub></td><td>Rayleigh process constants</td><td>unitless</td></tr>
+      <tr><td class="mono">DOF</td><td>Depth of focus</td><td>nm / μm</td></tr>
+      <tr><td class="mono">MTF</td><td>Modulation transfer function</td><td>unitless (0–1)</td></tr>
+      <tr><td class="mono">I<sub>max</sub>, I<sub>min</sub></td><td>Max / min aerial-image intensity</td><td>(arb.)</td></tr>
+      <tr><td class="mono">F<sub>#</sub></td><td>F-number ( = f/D )</td><td>unitless</td></tr>
+      <tr><td class="mono">f, D</td><td>Lens focal length / diameter</td><td>mm</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="blk">Oxidation (Ch 6)</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">x<sub>0</sub></td><td>Oxide thickness grown</td><td>μm / nm</td></tr>
+      <tr><td class="mono">x<sub>i</sub></td><td>Initial (pre-existing) oxide thickness</td><td>nm</td></tr>
+      <tr><td class="mono">B</td><td>Parabolic rate constant</td><td>μm²/hr (or cm²/s)</td></tr>
+      <tr><td class="mono">B/A</td><td>Linear rate constant</td><td>μm/hr (or cm/s)</td></tr>
+      <tr><td class="mono">A</td><td>Deal–Grove length parameter ( =2D/k<sub>s</sub> )</td><td>μm</td></tr>
+      <tr><td class="mono">τ</td><td>Time offset for initial oxide</td><td>hr / s</td></tr>
+      <tr><td class="mono">t</td><td>Oxidation time</td><td>hr / s</td></tr>
+      <tr><td class="mono">D</td><td>Oxidant diffusivity in oxide</td><td>cm²/s</td></tr>
+      <tr><td class="mono">C*</td><td>Equilibrium oxidant conc. in oxide</td><td>cm⁻³</td></tr>
+      <tr><td class="mono">C<sub>i</sub></td><td>Oxidant conc. at Si/SiO₂ interface</td><td>cm⁻³</td></tr>
+      <tr><td class="mono">k<sub>s</sub></td><td>Interface reaction-rate constant</td><td>cm/s</td></tr>
+      <tr><td class="mono">N<sub>1</sub></td><td>Oxidant molecules per unit oxide volume</td><td>cm⁻³</td></tr>
+      <tr><td class="mono">σ<sub>n</sub>, σ<sub>t</sub></td><td>Normal / tangential stress</td><td>dyne/cm² (or Pa)</td></tr>
+      <tr><td class="mono">V<sub>r</sub>,V<sub>D</sub>,V<sub>μ</sub></td><td>Activation volumes (reaction / diffusion / viscosity)</td><td>cm³</td></tr>
+      <tr><td class="mono">μ</td><td>Oxide viscosity</td><td>poise</td></tr>
+      <tr><td class="mono">EOT</td><td>Equivalent oxide thickness</td><td>nm</td></tr>
+      <tr><td class="mono">κ</td><td>Relative dielectric constant (SiO₂ = 3.9)</td><td>unitless</td></tr>
+      <tr><td class="mono">Q<sub>f</sub>,Q<sub>it</sub>,Q<sub>m</sub>,Q<sub>ot</sub></td><td>Fixed / interface-trap / mobile / oxide-trapped charge</td><td>charges·cm⁻² (or C/cm²)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="blk">Diffusion &amp; doping (Ch 7)</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">C</td><td>Dopant concentration</td><td>cm⁻³</td></tr>
+      <tr><td class="mono">D</td><td>Dopant diffusivity</td><td>cm²/s</td></tr>
+      <tr><td class="mono">D<sub>0</sub></td><td>Diffusivity pre-exponential factor</td><td>cm²/s</td></tr>
+      <tr><td class="mono">E<sub>A</sub></td><td>Diffusion activation energy</td><td>eV</td></tr>
+      <tr><td class="mono">Q</td><td>Dose (areal)</td><td>cm⁻²</td></tr>
+      <tr><td class="mono">C<sub>S</sub></td><td>Surface concentration</td><td>cm⁻³</td></tr>
+      <tr><td class="mono">C<sub>B</sub></td><td>Background (substrate) concentration</td><td>cm⁻³</td></tr>
+      <tr><td class="mono">x, x<sub>j</sub></td><td>Depth / junction depth</td><td>μm</td></tr>
+      <tr><td class="mono">Dt</td><td>Diffusion length product (thermal budget)</td><td>cm²</td></tr>
+      <tr><td class="mono">h</td><td>Electric-field enhancement factor (1–2)</td><td>unitless</td></tr>
+      <tr><td class="mono">m</td><td>Interface segregation coefficient ( C<sub>Si</sub>/C<sub>ox</sub> )</td><td>unitless</td></tr>
+      <tr><td class="mono">D⁻,D⁼,D⁺</td><td>Charged-defect diffusivity components</td><td>cm²/s</td></tr>
+      <tr><td class="mono">D<sub>A</sub>*</td><td>Intrinsic dopant diffusivity</td><td>cm²/s</td></tr>
+      <tr><td class="mono">f<sub>I</sub>, f<sub>V</sub></td><td>Fractional interstitial / vacancy diffusion</td><td>unitless ( f<sub>I</sub>+f<sub>V</sub>=1 )</td></tr>
+      <tr><td class="mono">C<sub>AI</sub></td><td>Dopant–interstitial pair concentration</td><td>cm⁻³</td></tr>
+      <tr><td class="mono">ρ<sub>S</sub></td><td>Sheet resistance</td><td>Ω/□ (ohms per square)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="blk">Ion implantation (Ch 8)</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">R<sub>P</sub></td><td>Projected range (peak depth)</td><td>nm / μm</td></tr>
+      <tr><td class="mono">ΔR<sub>P</sub></td><td>Straggle (std. dev. of depth)</td><td>nm</td></tr>
+      <tr><td class="mono">ΔR<sub>lat</sub></td><td>Lateral straggle</td><td>nm</td></tr>
+      <tr><td class="mono">C<sub>P</sub></td><td>Peak concentration ( =Q/√(2π)ΔR<sub>P</sub> )</td><td>cm⁻³</td></tr>
+      <tr><td class="mono">Q</td><td>Implant dose</td><td>cm⁻²</td></tr>
+      <tr><td class="mono">x<sub>m</sub></td><td>Mask thickness to block the implant</td><td>nm</td></tr>
+      <tr><td class="mono">Q<sub>P</sub></td><td>Dose penetrating a mask</td><td>cm⁻²</td></tr>
+      <tr><td class="mono">S<sub>n</sub>, S<sub>e</sub></td><td>Nuclear / electronic stopping power</td><td>eV·cm²</td></tr>
+      <tr><td class="mono">N</td><td>Target atomic density</td><td>cm⁻³</td></tr>
+      <tr><td class="mono">Z<sub>1</sub>,Z<sub>2</sub></td><td>Ion / target atomic number</td><td>unitless</td></tr>
+      <tr><td class="mono">m<sub>1</sub>,m<sub>2</sub></td><td>Ion / target atomic mass</td><td>amu</td></tr>
+      <tr><td class="mono">E, E<sub>0</sub></td><td>Ion energy / initial energy</td><td>keV</td></tr>
+      <tr><td class="mono">E<sub>d</sub></td><td>Displacement energy (~15 eV Si)</td><td>eV</td></tr>
+      <tr><td class="mono">E<sub>cr</sub></td><td>Critical energy density for amorphization</td><td>eV/cm³</td></tr>
+      <tr><td class="mono">Φ</td><td>Dose needed to amorphize</td><td>cm⁻²</td></tr>
+      <tr><td class="mono">C<sub>I</sub><sup>max</sup></td><td>Peak interstitial supersaturation (TED)</td><td>cm⁻³</td></tr>
+      <tr><td class="mono">τ<sub>enh</sub></td><td>TED duration</td><td>s</td></tr>
+      <tr><td class="mono">d<sub>I</sub></td><td>Interstitial diffusivity</td><td>cm²/s</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="blk">Etching (Ch 9)</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">A<sub>f</sub></td><td>Anisotropy factor ( 1−r<sub>lat</sub>/r<sub>vert</sub> )</td><td>unitless (0–1)</td></tr>
+      <tr><td class="mono">r<sub>lat</sub>, r<sub>vert</sub></td><td>Lateral / vertical etch rate</td><td>nm/min</td></tr>
+      <tr><td class="mono">S</td><td>Selectivity ( r<sub>1</sub>/r<sub>2</sub> )</td><td>unitless</td></tr>
+      <tr><td class="mono">S<sub>c</sub></td><td>Sticking coefficient</td><td>unitless (0–1)</td></tr>
+      <tr><td class="mono">F<sub>c</sub>, F<sub>i</sub></td><td>Chemical (radical) / ion flux</td><td>cm⁻²s⁻¹</td></tr>
+      <tr><td class="mono">K<sub>i</sub></td><td>Ion-enhanced reaction coefficient</td><td>(rate)</td></tr>
+      <tr><td class="mono">N</td><td>Surface atom areal density</td><td>cm⁻²</td></tr>
+      <tr><td class="mono">k<sub>r</sub>, k<sub>d</sub></td><td>Surface reaction / desorption rate constant</td><td>s⁻¹</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="blk">Deposition (Ch 10)</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">v</td><td>Deposition / growth rate</td><td>nm/min</td></tr>
+      <tr><td class="mono">k<sub>s</sub></td><td>Surface reaction-rate constant</td><td>cm/s</td></tr>
+      <tr><td class="mono">h<sub>G</sub></td><td>Gas-phase mass-transfer coefficient</td><td>cm/s</td></tr>
+      <tr><td class="mono">C<sub>T</sub></td><td>Total gas-phase concentration</td><td>cm⁻³</td></tr>
+      <tr><td class="mono">N</td><td>Film atomic density</td><td>cm⁻³</td></tr>
+      <tr><td class="mono">Y</td><td>Reactant gas mole fraction</td><td>unitless</td></tr>
+      <tr><td class="mono">P</td><td>Total pressure</td><td>Torr (or Pa)</td></tr>
+      <tr><td class="mono">F(θ)</td><td>Arrival-angle flux distribution</td><td>cm⁻²s⁻¹</td></tr>
+      <tr><td class="mono">n</td><td>Arrival-angle exponent (cosⁿθ)</td><td>unitless</td></tr>
+      <tr><td class="mono">S<sub>c</sub></td><td>Sticking coefficient</td><td>unitless</td></tr>
+      <tr><td class="mono">a<sub>f</sub>, a<sub>s</sub></td><td>Film / substrate lattice constant</td><td>Å</td></tr>
+      <tr><td class="mono">f</td><td>Lattice misfit ( (a<sub>f</sub>−a<sub>s</sub>)/a<sub>s</sub> )</td><td>unitless</td></tr>
+      <tr><td class="mono">h, h<sub>c</sub></td><td>Film thickness / critical thickness</td><td>nm</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="blk">Backend / interconnect (Ch 11)</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Symbol</th><th>Meaning</th><th>Units</th></tr></thead>
+      <tbody>
+      <tr><td class="mono">R</td><td>Wire resistance</td><td>Ω</td></tr>
+      <tr><td class="mono">ρ</td><td>Metal resistivity (Cu ≈ 1.7 μΩ·cm)</td><td>Ω·cm</td></tr>
+      <tr><td class="mono">L</td><td>Wire length</td><td>μm</td></tr>
+      <tr><td class="mono">W, H</td><td>Wire width / height</td><td>nm / μm</td></tr>
+      <tr><td class="mono">C</td><td>Wire capacitance</td><td>F</td></tr>
+      <tr><td class="mono">κ</td><td>ILD dielectric constant (low-κ &lt; 3.9)</td><td>unitless</td></tr>
+      <tr><td class="mono">ε<sub>0</sub></td><td>Vacuum permittivity</td><td>F/cm</td></tr>
+      <tr><td class="mono">x<sub>D</sub></td><td>Vertical dielectric thickness</td><td>nm</td></tr>
+      <tr><td class="mono">L<sub>S</sub></td><td>Line-to-line spacing</td><td>nm</td></tr>
+      <tr><td class="mono">τ</td><td>RC time constant ( =RC )</td><td>s</td></tr>
+      <tr><td class="mono">V<sub>in</sub>, V<sub>out</sub></td><td>Input / output voltage</td><td>V</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ===================== FINAL ===================== -->
+
+  <footer class="foot" data-search="footer">
+    Personal study guide for EE/MSE 486, based on the course and its textbook (Plummer &amp; Griffin, <em>Integrated Circuit Fabrication: Science &amp; Technology</em>).<br>
+    Review aid — verify any number against the textbook. · <span class="mono">filter ▸ print ▸ study</span>
+  </footer>
+</main>
+</div>
+
+<button class="toTop" id="toTop" aria-label="back to top">↑</button>
+
+<script>
+// scroll-spy
+const links=[...document.querySelectorAll('#nav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const spy=new IntersectionObserver((es)=>{
+  es.forEach(e=>{ if(e.isIntersecting){
+    const id='#'+e.target.id;
+    links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')===id));
+  }});
+},{rootMargin:'-15% 0px -75% 0px'});
+secs.forEach(s=>spy.observe(s));
+
+// filter
+const search=document.getElementById('search');
+const chapters=[...document.querySelectorAll('.chapter')];
+let noResult=document.createElement('div');
+noResult.className='no-result';noResult.textContent='No topics match that filter.';
+document.querySelector('.main').appendChild(noResult);
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  let any=false;
+  chapters.forEach(c=>{
+    const hay=(c.getAttribute('data-search')+' '+c.textContent).toLowerCase();
+    const show=!q||hay.includes(q);
+    c.style.display=show?'':'none';
+    if(show)any=true;
+  });
+  noResult.style.display=(q&&!any)?'block':'none';
+  // dim nav items whose target is hidden
+  links.forEach(l=>{
+    const t=document.querySelector(l.getAttribute('href'));
+    if(t)l.style.opacity=(t.style.display==='none')?.35:1;
+  });
+});
+
+// back to top
+const toTop=document.getElementById('toTop');
+addEventListener('scroll',()=>toTop.classList.toggle('show',scrollY>600));
+toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script>
+</body>
+</html>
